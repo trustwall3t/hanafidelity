@@ -5,6 +5,7 @@ import { GoogleTranslateProvider } from '@/components/i18n/GoogleTranslateProvid
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { DesktopViewport } from '@/components/public/DesktopViewport';
 import { SR_LAYOUT_WIDTH } from '@/lib/public/gg-layout-width';
+import { browserCompatBootstrapScript } from '@/lib/browser-compat-bootstrap';
 import { srViewportBootstrapScript } from '@/lib/public/sr-viewport-bootstrap';
 import {
 	defaultAppViewport,
@@ -72,6 +73,10 @@ export default async function RootLayout({
 	return (
 		<html lang='en' className={htmlClass} style={htmlStyle} suppressHydrationWarning>
 			<head>
+				<script
+					id='browser-compat-bootstrap'
+					dangerouslySetInnerHTML={{ __html: browserCompatBootstrapScript }}
+				/>
 				{isMarketing ? (
 					<script
 						id='sr-viewport-bootstrap'

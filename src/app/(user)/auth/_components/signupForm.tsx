@@ -152,30 +152,30 @@ export const SignupForm = (props: { refby: string }) => {
 					render={({ field }) => (
 						<FormItem>
 							<FormLabel>Account Type</FormLabel>
-							<FormControl>
-								<Select
-									onValueChange={field.onChange}
-									defaultValue={field.value}
-								>
+							<Select
+								onValueChange={field.onChange}
+								value={field.value || undefined}
+							>
+								<FormControl>
 									<SelectTrigger className='w-full'>
 										<SelectValue placeholder='Select an account type' />
 									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value='tradding account'>
-											Trading Account
-										</SelectItem>
-										<SelectItem value='traditional IRA'>
-											Traditional IRA
-										</SelectItem>
-										<SelectItem value='Roth IRA'>
-											Roth IRA
-										</SelectItem>
-										<SelectItem value='401(k)s'>
-											401(k)s
-										</SelectItem>
-									</SelectContent>
-								</Select>
-							</FormControl>
+								</FormControl>
+								<SelectContent>
+									<SelectItem value='tradding account'>
+										Trading Account
+									</SelectItem>
+									<SelectItem value='traditional IRA'>
+										Traditional IRA
+									</SelectItem>
+									<SelectItem value='Roth IRA'>
+										Roth IRA
+									</SelectItem>
+									<SelectItem value='401(k)s'>
+										401(k)s
+									</SelectItem>
+								</SelectContent>
+							</Select>
 						</FormItem>
 					)}
 				/>
@@ -185,25 +185,25 @@ export const SignupForm = (props: { refby: string }) => {
 					render={({ field }) => (
 						<FormItem>
 							<FormLabel>Yearly Income Range</FormLabel>
-							<FormControl>
-								<Select
-									onValueChange={field.onChange}
-									defaultValue={field.value}
-								>
+							<Select
+								onValueChange={field.onChange}
+								value={field.value || undefined}
+							>
+								<FormControl>
 									<SelectTrigger className='w-full'>
 										<SelectValue placeholder='Select your yearly income range' />
 									</SelectTrigger>
-									<SelectContent>
-										<SelectItem value='Under $25,000'>Under $25,000</SelectItem>
-										<SelectItem value='$25,000 - $50,000'>$25,000 - $50,000</SelectItem>
-										<SelectItem value='$50,000 - $75,000'>$50,000 - $75,000</SelectItem>
-										<SelectItem value='$75,000 - $100,000'>$75,000 - $100,000</SelectItem>
-										<SelectItem value='$100,000 - $150,000'>$100,000 - $150,000</SelectItem>
-										<SelectItem value='$150,000 - $200,000'>$150,000 - $200,000</SelectItem>
-										<SelectItem value='Over $200,000'>Over $200,000</SelectItem>
-									</SelectContent>
-								</Select>
-							</FormControl>
+								</FormControl>
+								<SelectContent>
+									<SelectItem value='Under $25,000'>Under $25,000</SelectItem>
+									<SelectItem value='$25,000 - $50,000'>$25,000 - $50,000</SelectItem>
+									<SelectItem value='$50,000 - $75,000'>$50,000 - $75,000</SelectItem>
+									<SelectItem value='$75,000 - $100,000'>$75,000 - $100,000</SelectItem>
+									<SelectItem value='$100,000 - $150,000'>$100,000 - $150,000</SelectItem>
+									<SelectItem value='$150,000 - $200,000'>$150,000 - $200,000</SelectItem>
+									<SelectItem value='Over $200,000'>Over $200,000</SelectItem>
+								</SelectContent>
+							</Select>
 						</FormItem>
 					)}
 				/>

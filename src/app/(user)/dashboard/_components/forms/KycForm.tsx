@@ -232,28 +232,28 @@ const KycForm = () => {
 							render={({ field }) => (
 								<FormItem>
 									<FormLabel>ID Type</FormLabel>
-									<FormControl>
-										<Select
-											onValueChange={field.onChange}
-											defaultValue={field.value}
-											disabled={isLoading}
-										>
+									<Select
+										onValueChange={field.onChange}
+										value={field.value || undefined}
+										disabled={isLoading}
+									>
+										<FormControl>
 											<SelectTrigger className='w-full'>
 												<SelectValue placeholder='Select ID Type' />
 											</SelectTrigger>
-											<SelectContent>
-												<SelectItem value='passport'>
-													Passport
-												</SelectItem>
-												<SelectItem value='national_id'>
-													National ID
-												</SelectItem>
-												<SelectItem value='driver_license'>
-													Driver License
-												</SelectItem>
-											</SelectContent>
-										</Select>
-									</FormControl>
+										</FormControl>
+										<SelectContent>
+											<SelectItem value='passport'>
+												Passport
+											</SelectItem>
+											<SelectItem value='national_id'>
+												National ID
+											</SelectItem>
+											<SelectItem value='driver_license'>
+												Driver License
+											</SelectItem>
+										</SelectContent>
+									</Select>
 								</FormItem>
 							)}
 						/>
