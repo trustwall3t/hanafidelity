@@ -39,6 +39,5 @@ export const PageIcons = {
 	investmentPlans: TrendingUp,
 	copyTraders: UserCog,
 	adminTrade: LineChart,
-	adminLive: Activity,
-	emails: Mail,
+	adminLive: Activity
 } as const satisfies Record<string, LucideIcon>;
