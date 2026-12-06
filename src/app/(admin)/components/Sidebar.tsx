@@ -104,11 +104,6 @@ const peopleItems: NavItem[] = [
 		href: '/admin/dashboard/kyc',
 	},
 	{
-		label: 'Emails',
-		icon: Mail,
-		href: '/admin/dashboard/emails',
-	},
-	{
 		label: 'Settings',
 		icon: Settings2,
 		href: '/admin/dashboard/settings',
