@@ -25,7 +25,7 @@ export function PublicSlugBody({ slug, site, stats = null }: Props) {
 
   if (slug === "contact") {
     const page = getPublicPage(slug, name);
-    return (
+      return (
       <>
         <header className="sr-page-hero">
           <div className="sr-wrap">
@@ -60,12 +60,12 @@ export function PublicSlugBody({ slug, site, stats = null }: Props) {
           </div>
         </section>
       </>
-    );
+      );
   }
 
   if (slug === "faq") {
     const staticFaqs = getStaticFaqItems(name);
-    return (
+      return (
       <>
         <header className="sr-page-hero">
           <div className="sr-wrap">
@@ -88,15 +88,15 @@ export function PublicSlugBody({ slug, site, stats = null }: Props) {
                 </article>
               ))}
             </div>
-          </div>
+        </div>
         </section>
       </>
-    );
+      );
   }
 
   if (slug === "terms" || slug === "privacy") {
     const page = getPublicPage(slug, name);
-    return (
+      return (
       <>
         <header className="sr-page-hero">
           <div className="sr-wrap">
@@ -147,15 +147,15 @@ export function PublicSlugBody({ slug, site, stats = null }: Props) {
                 {fmt(stats?.totalDeposits ?? 0)}
               </strong>
               <span>Processed deposits</span>
-            </div>
+        </div>
             <div className="sr-stat">
               <strong>
                 {cur}
                 {fmt(stats?.totalWithdrawals ?? 0)}
               </strong>
               <span>Processed withdrawals</span>
-            </div>
-          </div>
+        </div>
+        </div>
         </section>
         <TradingViewRegionalMarkets
           sectionTitle="Live market charts"

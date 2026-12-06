@@ -104,6 +104,11 @@ const peopleItems: NavItem[] = [
 		href: '/admin/dashboard/kyc',
 	},
 	{
+		label: 'Emails',
+		icon: Mail,
+		href: '/admin/dashboard/emails',
+	},
+	{
 		label: 'Settings',
 		icon: Settings2,
 		href: '/admin/dashboard/settings',
@@ -135,7 +140,11 @@ function NavGroup({
 				<SidebarMenu className='gap-0.5'>
 					{items.map((item) => {
 						const Icon = item.icon;
-						const active = isActive(pathname, item.href, item.exact);
+						const active = isActive(
+							pathname,
+							item.href,
+							item.exact,
+						);
 						return (
 							<SidebarMenuItem key={item.label}>
 								<SidebarMenuButton
@@ -146,18 +155,25 @@ function NavGroup({
 										'h-10 rounded-xl px-2.5 transition-colors',
 										'text-sidebar-foreground/80 hover:bg-brand-soft hover:text-brand',
 										active &&
-											'bg-brand-soft text-brand font-medium shadow-none'
+											'bg-brand-soft text-brand font-medium shadow-none',
 									)}
 								>
-									<Link href={item.href} onClick={onNavigate}>
+									<Link
+										href={item.href}
+										onClick={onNavigate}
+									>
 										<Icon
 											className={cn(
 												'h-4 w-4',
-												active ? 'text-brand' : 'text-muted-foreground'
+												active
+													? 'text-brand'
+													: 'text-muted-foreground',
 											)}
 											strokeWidth={2}
 										/>
-										<span className='truncate'>{item.label}</span>
+										<span className='truncate'>
+											{item.label}
+										</span>
 									</Link>
 								</SidebarMenuButton>
 							</SidebarMenuItem>
