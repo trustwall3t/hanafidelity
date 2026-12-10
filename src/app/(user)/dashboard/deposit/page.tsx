@@ -38,6 +38,20 @@ const Deposit = async () => {
 				'USDT is a digital currency that is decentralized and allows users to send and receive payments without intermediaries.',
 		},
 		{
+			id: 5,
+			name: 'XRP',
+			image: '/dashboard/xrp.svg',
+			barcode: '/paymentBarcode/xrp.jpg',
+			processingTime: '10 - 20 minutes',
+			minDeposit: '100',
+			maxDeposit: '1000000',
+			network: 'XRP',
+			address: 'r4qbp9KvkR6yYLhJLhmEYB5EGQjgS1SHKM',
+			fee: '0.1%',
+			description:
+				'XRP is a digital currency that is decentralized and allows users to send and receive payments without intermediaries.',
+		},
+		{
 			id: 6,
 			name: 'Solana',
 			image: '/dashboard/sol.svg',
