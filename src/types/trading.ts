@@ -1,4 +1,4 @@
-export type AssetCategory = "stocks" | "crypto";
+export type AssetCategory = "stocks" | "crypto" | "asia";
 
 export interface Asset {
   symbol: string;
@@ -7,6 +7,18 @@ export interface Asset {
   category: AssetCategory;
   market: string;
   tradingViewSymbol: string;
+  currency?: string;
+  changeAbsolute?: number;
+  previousClose?: number;
+  dayHigh?: number;
+  dayLow?: number;
+  volume?: number;
+  marketCap?: number;
+  circulatingSupply?: number;
+  marketRank?: number;
+  exchange?: string;
+  marketState?: string;
+  quoteAsOf?: number;
   price: number;
   changePercent: number;
 }

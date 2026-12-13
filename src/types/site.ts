@@ -33,6 +33,7 @@ export type Testimonial = {
 export type MarketQuotesPayload = {
   crypto?: { ok?: boolean; rows?: Record<string, string>[] };
   stocks?: { ok?: boolean; rows?: Record<string, string>[] };
+  asia?: { ok?: boolean; rows?: Record<string, string>[] };
 };
 
 export type HomeStats = {

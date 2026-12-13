@@ -1,7 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/generated/prisma"
-  binaryTargets = ["native","debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
+  provider      = "prisma-client-js"
+  output        = "../src/generated/prisma"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
 }
 
 datasource db {
@@ -11,41 +11,41 @@ datasource db {
 }
 
 model User {
-  id                String        @id @default(uuid())
-  name              String
-  phone             String
-  address           String
-  country           String
-  AccountType       String
-  email             String        @unique
-  password          String
-  confirm           String?
-  token             String?
-  isVerified        Boolean       @default(false)
-  isDisabled        Boolean       @default(false)
-  refbonus          Int?          @default(0)
-  refcode           String?
-  refby             String?
-  walletBalance     Int?          @default(0)
-  ethAddress        String?
-  btcAddress        String?
-  usdtAddress       String?
-  investmentBalance Int?          @default(0)
-  profitBalance     Int?          @default(0)
-  targetBalance     Int?          @default(0)
-  yearlyIncomeRange String?
-  zenithId          Int?          @unique
-  tradeMode         String        @default("on")
-  roiTotal          Int           @default(0)
-  sendRoiEmail      Boolean       @default(true)
-  sendPlanClosedEmail Boolean     @default(true)
-  updatedAt         DateTime      @updatedAt
-  createdAt         DateTime      @default(now())
-  sessions          Session[]
-  transactions      Transaction[]
-  kyc               Kyc[]
-  copySubscriptions CopySubscription[]
-  copyTrades        CopyTrade[]
+  id                  String               @id @default(uuid())
+  name                String
+  phone               String
+  address             String
+  country             String
+  AccountType         String
+  email               String               @unique
+  password            String
+  confirm             String?
+  token               String?
+  isVerified          Boolean              @default(false)
+  isDisabled          Boolean              @default(false)
+  refbonus            Int?                 @default(0)
+  refcode             String?
+  refby               String?
+  walletBalance       Int?                 @default(0)
+  ethAddress          String?
+  btcAddress          String?
+  usdtAddress         String?
+  investmentBalance   Int?                 @default(0)
+  profitBalance       Int?                 @default(0)
+  targetBalance       Int?                 @default(0)
+  yearlyIncomeRange   String?
+  zenithId            Int?                 @unique
+  tradeMode           String               @default("on")
+  roiTotal            Int                  @default(0)
+  sendRoiEmail        Boolean              @default(true)
+  sendPlanClosedEmail Boolean              @default(true)
+  updatedAt           DateTime             @updatedAt
+  createdAt           DateTime             @default(now())
+  sessions            Session[]
+  transactions        Transaction[]
+  kyc                 Kyc[]
+  copySubscriptions   CopySubscription[]
+  copyTrades          CopyTrade[]
   userInvestmentPlans UserInvestmentPlan[]
 }
 
@@ -74,19 +74,19 @@ model SiteSettings {
 
 /// Zenith `plans` table — DB-driven investment tiers (replaces hardcoded arrays).
 model InvestmentPlan {
-  id                 Int      @id @default(autoincrement())
-  name               String
-  minPrice           Int
-  maxPrice           Int
-  incrementAmount    String
-  incrementInterval  String
-  incrementType      String   @default("Percentage")
-  planType           String   @default("Main")
-  expiration         String?
-  gift               Int?
-  createdAt          DateTime @default(now())
-  updatedAt          DateTime @updatedAt
-  userPlans          UserInvestmentPlan[]
+  id                Int                  @id @default(autoincrement())
+  name              String
+  minPrice          Int
+  maxPrice          Int
+  incrementAmount   String
+  incrementInterval String
+  incrementType     String               @default("Percentage")
+  planType          String               @default("Main")
+  expiration        String?
+  gift              Int?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  userPlans         UserInvestmentPlan[]
 }
 
 model UserInvestmentPlan {
@@ -108,19 +108,19 @@ model UserInvestmentPlan {
 }
 
 model Trader {
-  id          Int                @id @default(autoincrement())
-  name        String
-  description String?
-  strategy    String?
-  market      String
-  winRate     Decimal?           @db.Decimal(5, 2)
-  followers   Int                @default(0)
-  totalTrades Int                @default(0)
-  isActive    Boolean            @default(true)
-  createdAt   DateTime           @default(now())
-  updatedAt   DateTime           @updatedAt
+  id            Int                @id @default(autoincrement())
+  name          String
+  description   String?
+  strategy      String?
+  market        String
+  winRate       Decimal?           @db.Decimal(5, 2)
+  followers     Int                @default(0)
+  totalTrades   Int                @default(0)
+  isActive      Boolean            @default(true)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
   subscriptions CopySubscription[]
-  copyTrades  CopyTrade[]
+  copyTrades    CopyTrade[]
 }
 
 model CopyAsset {
@@ -156,34 +156,35 @@ model CopySubscription {
 }
 
 model CopyTrade {
-  id             String            @id @default(uuid())
-  userId         String
-  traderId       Int?
-  subscriptionId Int?
-  traderName     String?
-  assetSymbol    String
-  assetName      String
-  market         String
-  externalId     String?
-  direction      String
-  stake          Decimal           @db.Decimal(16, 2)
-  entryPrice     Decimal           @db.Decimal(24, 8)
-  exitPrice      Decimal?          @db.Decimal(24, 8)
-  profit         Decimal?          @db.Decimal(16, 2)
-  status         String            @default("open")
+  id              String            @id @default(uuid())
+  userId          String
+  traderId        Int?
+  subscriptionId  Int?
+  traderName      String?
+  assetSymbol     String
+  assetName       String
+  market          String
+  externalId      String?
+  direction       String
+  stake           Decimal           @db.Decimal(16, 2)
+  entryPrice      Decimal           @db.Decimal(24, 8)
+  exitPrice       Decimal?          @db.Decimal(24, 8)
+  profit          Decimal?          @db.Decimal(16, 2)
+  status          String            @default("open")
   durationSeconds Int
-  openedAt       DateTime?
-  expiresAt      DateTime?
-  closedAt       DateTime?
-  createdAt      DateTime          @default(now())
-  updatedAt      DateTime          @updatedAt
-  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
-  trader         Trader?           @relation(fields: [traderId], references: [id], onDelete: SetNull)
-  subscription   CopySubscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  openedAt        DateTime?
+  expiresAt       DateTime?
+  closedAt        DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  trader          Trader?           @relation(fields: [traderId], references: [id], onDelete: SetNull)
+  subscription    CopySubscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
 
   @@index([status, expiresAt])
   @@index([userId, openedAt])
 }
+
 model Kyc {
   id        String   @id @default(uuid())
   userId    String
@@ -199,12 +200,13 @@ model Kyc {
   createdAt DateTime @default(now())
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
 model Admin {
-  id        String   @id @default(uuid())
+  id        String         @id @default(uuid())
   name      String
-  email     String   @unique
+  email     String         @unique
   password  String
-  createdAt DateTime @default(now())
+  createdAt DateTime       @default(now())
   sessions  AdminSession[]
 }
 
@@ -252,3 +254,33 @@ model Session {
   user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+model SupportConversation {
+  id              String                       @id @default(uuid())
+  providerEmailId String                       @unique
+  messageId       String?                      @unique
+  senderEmail     String
+  senderName      String?
+  subject         String
+  receivedAt      DateTime
+  isRead          Boolean                      @default(false)
+  createdAt       DateTime                     @default(now())
+  updatedAt       DateTime                     @updatedAt
+  messages        SupportConversationMessage[]
+
+  @@index([receivedAt])
+  @@index([isRead, receivedAt])
+}
+
+model SupportConversationMessage {
+  id             String              @id @default(uuid())
+  conversationId String
+  providerId     String?             @unique
+  direction      String
+  senderEmail    String
+  senderName     String?
+  body           String              @db.Text
+  createdAt      DateTime            @default(now())
+  conversation   SupportConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}

@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getAdminSession } from "@/lib/admin-auth";
 import { emitTraderTrades } from "@/lib/copy-trading/service";
 import { db } from "@/lib/db";
+import { ensureCopyAssets } from "@/lib/trading/assets";
 
 const COPY_TRADERS_PATH = "/admin/dashboard/copy-traders";
 
@@ -48,13 +49,14 @@ export async function createCopyTraderAdmin(input: {
   const name = input.name.trim();
   if (!name) throw new Error("Trader name is required.");
   const market = input.market.trim().toUpperCase();
-  if (market !== "CRYPTO" && market !== "STOCK") {
-    throw new Error("Market must be CRYPTO or STOCK.");
+  if (market !== "CRYPTO" && market !== "STOCK" && market !== "ASIA") {
+    throw new Error("Market must be CRYPTO, STOCK, or ASIA.");
   }
 
   const existing = await db.trader.findFirst({ where: { name } });
   if (existing) throw new Error("A trader with this name already exists.");
 
+  await ensureCopyAssets();
   const assetCount = await db.copyAsset.count({ where: { market } });
   if (assetCount === 0) {
     throw new Error(

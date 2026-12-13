@@ -1,43 +1,108 @@
 import { NextResponse } from "next/server";
+import { COPY_TRADING } from "@/config/copy-trading";
+import { db } from "@/lib/db";
 import type { MarketAsset } from "@/lib/market";
 import {
   fetchCryptosMarkets,
+  fetchStockQuote,
   fetchStocksBySymbols,
 } from "@/lib/market/fetch-quotes";
 
-const TOP_STOCKS = [
-  { symbol: "AAPL", name: "Apple" },
-  { symbol: "MSFT", name: "Microsoft" },
-  { symbol: "NVDA", name: "NVIDIA" },
-  { symbol: "GOOGL", name: "Alphabet" },
-  { symbol: "AMZN", name: "Amazon" },
-  { symbol: "META", name: "Meta" },
-  { symbol: "TSLA", name: "Tesla" },
-  { symbol: "BRK-B", name: "Berkshire Hathaway" },
-  { symbol: "JPM", name: "JPMorgan Chase" },
-  { symbol: "V", name: "Visa" },
-  { symbol: "UNH", name: "UnitedHealth" },
-  { symbol: "XOM", name: "Exxon Mobil" },
-  { symbol: "JNJ", name: "Johnson & Johnson" },
-  { symbol: "WMT", name: "Walmart" },
-  { symbol: "MA", name: "Mastercard" },
-] as const;
+const STOCKS = COPY_TRADING.assets
+  .filter((asset) => asset.market === "STOCK")
+  .map(({ symbol, name }) => ({ symbol, name }));
+
+const ASIAN_SHARES = COPY_TRADING.assets
+  .filter((asset) => asset.market === "ASIA")
+  .map(({ symbol, name }) => ({ symbol, name }));
+
+const EQUITY_SYMBOLS = new Set<string>(
+  COPY_TRADING.assets
+    .filter((asset) => asset.market !== "CRYPTO")
+    .map((asset) => asset.symbol),
+);
+const ASSET_BY_SYMBOL = new Map<string, (typeof COPY_TRADING.assets)[number]>(
+  COPY_TRADING.assets.map((asset) => [asset.symbol, asset]),
+);
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
-  const type = searchParams.get("type") === "stocks" ? "stocks" : "crypto";
+  const requestedType = searchParams.get("type");
+  const requestedSymbol = searchParams.get("symbol")?.trim().toUpperCase();
+  const requestedLimitParam = searchParams.get("limit");
+  const requestedLimit =
+    requestedLimitParam == null ? 100 : Number(requestedLimitParam);
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(20, Math.max(1, Math.floor(requestedLimit)))
+    : 20;
+  const requestedOffset = Number(searchParams.get("offset"));
+  const offset = Number.isFinite(requestedOffset)
+    ? Math.min(19, Math.max(0, Math.floor(requestedOffset)))
+    : 0;
+  const type =
+    requestedType === "stocks"
+      ? "stocks"
+      : requestedType === "asia" || requestedType === "A-shares"
+        ? "asia"
+        : "crypto";
 
   try {
+    if (requestedSymbol) {
+      const asset =
+        ASSET_BY_SYMBOL.get(requestedSymbol) ??
+        (await db.copyAsset.findUnique({ where: { symbol: requestedSymbol } }));
+      const assetType =
+        asset?.market === "CRYPTO"
+          ? "crypto"
+          : asset?.market === "ASIA"
+            ? "asia"
+            : "stocks";
+      if (!asset || assetType !== type) {
+        return NextResponse.json(
+          { error: "Unknown market asset." },
+          { status: 404 },
+        );
+      }
+
+      const quote =
+        asset.market === "CRYPTO"
+          ? (await fetchCryptosMarkets([asset.externalId], 1, false))[0]
+          : await fetchStockQuote(asset.externalId, asset.name);
+      return NextResponse.json(
+        {
+          type,
+          updatedAt: new Date().toISOString(),
+          assets: quote ? [quote] : [],
+        },
+        {
+          headers: {
+            "Cache-Control": "private, max-age=15, stale-while-revalidate=45",
+          },
+        },
+      );
+    }
+
     const assets: MarketAsset[] =
       type === "stocks"
-        ? await fetchStocksBySymbols([...TOP_STOCKS])
-        : await fetchCryptosMarkets();
+        ? await fetchStocksBySymbols(STOCKS.slice(offset, offset + limit))
+        : type === "asia"
+          ? await fetchStocksBySymbols(ASIAN_SHARES.slice(offset, offset + limit))
+          : (await fetchCryptosMarkets(undefined, limit))
+              .filter((asset) => !EQUITY_SYMBOLS.has(asset.symbol))
+              .slice(offset, offset + limit);
 
-    return NextResponse.json({
-      type,
-      updatedAt: new Date().toISOString(),
-      assets,
-    });
+    return NextResponse.json(
+      {
+        type,
+        updatedAt: new Date().toISOString(),
+        assets,
+      },
+      {
+        headers: {
+          "Cache-Control": "public, max-age=15, stale-while-revalidate=45",
+        },
+      },
+    );
   } catch (error) {
     console.error("Market quotes error:", error);
     return NextResponse.json(

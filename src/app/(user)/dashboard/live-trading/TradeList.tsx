@@ -5,6 +5,7 @@ import type { Trade } from "@/types/trading";
 import { TradeOutcomeBadge } from "@/components/trading/TradeOutcomeBadge";
 import { formatTradePl } from "@/lib/trading/trade-outcome";
 import { cn } from "@/lib/utils";
+import { assetCurrency } from "@/lib/trading/asset-currency";
 
 function formatCountdown(expiresAt: string): string {
   const diffMs = new Date(expiresAt).getTime() - Date.now();
@@ -28,6 +29,7 @@ function TradeRow({ trade }: { trade: Trade }) {
   const isWin = trade.status === "won";
   const isLoss = trade.status === "lost";
   const isEven = trade.status === "even";
+  const priceCurrency = assetCurrency(trade.assetSymbol);
 
   return (
     <div className="flex items-center justify-between rounded-lg border border-border bg-background/80 p-3">
@@ -45,9 +47,15 @@ function TradeRow({ trade }: { trade: Trade }) {
           </span>
         </p>
         <p className="text-xs text-muted-foreground tabular-nums">
-          Stake ${trade.stake.toFixed(2)} · Entry {trade.entryPrice.toFixed(2)}
+          Stake ${trade.stake.toFixed(2)} · Entry{" "}
+          {priceCurrency ? `${priceCurrency} ` : ""}
+          {trade.entryPrice.toFixed(2)}
           {trade.exitPrice != null && (
-            <> · Exit {trade.exitPrice.toFixed(2)}</>
+            <>
+              {" "}
+              · Exit {priceCurrency ? `${priceCurrency} ` : ""}
+              {trade.exitPrice.toFixed(2)}
+            </>
           )}
         </p>
       </div>

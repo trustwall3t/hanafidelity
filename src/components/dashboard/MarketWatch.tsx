@@ -19,21 +19,27 @@ import { cn } from '@/lib/utils';
 import type { MarketAsset } from '@/lib/market';
 import { MarketSparkline } from '@/components/dashboard/MarketSparkline';
 
-type MarketType = 'crypto' | 'stocks';
+type MarketType = 'crypto' | 'stocks' | 'asia';
 
 const REFRESH_MS = 30_000;
+const MARKET_PAGE_SIZE = 20;
+const MAX_MARKET_ASSETS = 20;
 
-function formatPrice(price: number) {
+function formatPrice(price: number, currency = 'USD') {
 	if (price >= 1000) {
-		return `$${price.toLocaleString(undefined, {
+		return new Intl.NumberFormat(undefined, {
+			style: 'currency',
+			currency,
 			minimumFractionDigits: 2,
 			maximumFractionDigits: 2,
-		})}`;
+		}).format(price);
 	}
-	if (price >= 1) {
-		return `$${price.toFixed(2)}`;
-	}
-	return `$${price.toPrecision(4)}`;
+	return new Intl.NumberFormat(undefined, {
+		style: 'currency',
+		currency,
+		minimumFractionDigits: 2,
+		maximumFractionDigits: price >= 1 ? 2 : 4,
+	}).format(price);
 }
 
 function formatChange(value: number) {
@@ -72,32 +78,34 @@ function TrendBadge({ changePercent }: { changePercent: number }) {
 }
 
 function AssetLogo({
-	image,
 	symbol,
+	image,
 }: {
-	image?: string;
 	symbol: string;
+	image?: string;
 }) {
 	const [failed, setFailed] = useState(false);
 
-	if (!image || failed) {
+	if (image && !failed) {
 		return (
-			<div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground ring-1 ring-border/60'>
-				{symbol.slice(0, 2)}
-			</div>
+			// eslint-disable-next-line @next/next/no-img-element
+			<img
+				src={image}
+				alt=''
+				width={36}
+				height={36}
+				loading='lazy'
+				decoding='async'
+				className='h-9 w-9 shrink-0 rounded-full object-cover bg-muted ring-1 ring-border/60'
+				onError={() => setFailed(true)}
+			/>
 		);
 	}
 
 	return (
-		// eslint-disable-next-line @next/next/no-img-element
-		<img
-			src={image}
-			alt=''
-			width={36}
-			height={36}
-			className='h-9 w-9 shrink-0 rounded-full object-cover bg-muted ring-1 ring-border/40'
-			onError={() => setFailed(true)}
-		/>
+		<div className='flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-muted text-[10px] font-bold text-muted-foreground ring-1 ring-border/60'>
+			{symbol.slice(0, 2)}
+		</div>
 	);
 }
 
@@ -118,7 +126,7 @@ function MarketRow({
 			{/* Mobile */}
 			<div className='space-y-3 sm:hidden'>
 				<div className='flex items-center gap-3'>
-					<AssetLogo image={asset.image} symbol={asset.symbol} />
+					<AssetLogo symbol={asset.symbol} image={asset.image} />
 					<div className='min-w-0 flex-1'>
 						<p className='font-semibold text-foreground truncate text-sm'>
 							{asset.name}
@@ -129,7 +137,7 @@ function MarketRow({
 					</div>
 					<div className='shrink-0 text-right'>
 						<p className='font-semibold tabular-nums text-foreground text-sm'>
-							{formatPrice(asset.price)}
+							{formatPrice(asset.price, asset.currency)}
 						</p>
 						<TrendBadge changePercent={asset.changePercent} />
 					</div>
@@ -145,7 +153,7 @@ function MarketRow({
 			{/* Desktop */}
 			<div className='hidden sm:grid sm:grid-cols-[minmax(0,1fr)_140px_108px] sm:items-center sm:gap-4'>
 				<div className='flex min-w-0 items-center gap-3'>
-					<AssetLogo image={asset.image} symbol={asset.symbol} />
+					<AssetLogo symbol={asset.symbol} image={asset.image} />
 					<div className='min-w-0'>
 						<p className='font-semibold text-foreground truncate text-sm'>
 							{asset.name}
@@ -162,7 +170,7 @@ function MarketRow({
 				/>
 				<div className='text-right'>
 					<p className='font-semibold tabular-nums text-foreground text-sm'>
-						{formatPrice(asset.price)}
+						{formatPrice(asset.price, asset.currency)}
 					</p>
 					<div className='mt-1 flex flex-col items-end gap-0.5'>
 						<TrendBadge changePercent={asset.changePercent} />
@@ -264,64 +272,87 @@ export function MarketWatch({
 	const [tab, setTab] = useState<MarketType>('crypto');
 	const [crypto, setCrypto] = useState<MarketAsset[]>([]);
 	const [stocks, setStocks] = useState<MarketAsset[]>([]);
+	const [asia, setAsia] = useState<MarketAsset[]>([]);
 	const [loading, setLoading] = useState(true);
 	const [refreshing, setRefreshing] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 	const [updatedAt, setUpdatedAt] = useState<string | null>(null);
 	const [expanded, setExpanded] = useState(false);
+	const [loadedLimit, setLoadedLimit] = useState(MARKET_PAGE_SIZE);
 
-	const load = useCallback(async (type: MarketType, silent = false) => {
-		if (!silent) setLoading(true);
-		else setRefreshing(true);
-		setError(null);
-		try {
-			const res = await fetch(`/api/market/quotes?type=${type}`, {
-				cache: 'no-store',
-			});
-			if (!res.ok) {
-				throw new Error('Could not load market data');
+	const load = useCallback(
+		async (
+			type: MarketType,
+			silent = false,
+			limit = MARKET_PAGE_SIZE,
+			offset = 0,
+		): Promise<boolean> => {
+			if (!silent) setLoading(true);
+			else setRefreshing(true);
+			setError(null);
+			try {
+				const res = await fetch(
+					`/api/market/quotes?type=${type}&limit=${limit}&offset=${offset}`,
+					{ cache: 'no-store' },
+				);
+				if (!res.ok) {
+					throw new Error('Could not load market data');
+				}
+				const data = (await res.json()) as {
+					assets: MarketAsset[];
+					updatedAt: string;
+				};
+				const update = (previous: MarketAsset[]) => {
+					if (offset > 0) {
+						const existing = new Set(previous.map((asset) => asset.id));
+						return [
+							...previous,
+							...data.assets.filter((asset) => !existing.has(asset.id)),
+						];
+					}
+					if (silent) {
+						return [...data.assets, ...previous.slice(data.assets.length)];
+					}
+					return data.assets;
+				};
+				if (type === 'crypto') setCrypto(update);
+				else if (type === 'stocks') setStocks(update);
+				else setAsia(update);
+				setUpdatedAt(data.updatedAt);
+				return true;
+			} catch (err) {
+				setError(
+					err instanceof Error ? err.message : 'Could not load market data',
+				);
+				return false;
+			} finally {
+				setLoading(false);
+				setRefreshing(false);
 			}
-			const data = (await res.json()) as {
-				assets: MarketAsset[];
-				updatedAt: string;
-			};
-			if (type === 'crypto') {
-				setCrypto(data.assets);
-			} else {
-				setStocks(data.assets);
-			}
-			setUpdatedAt(data.updatedAt);
-		} catch (err) {
-			setError(
-				err instanceof Error ? err.message : 'Could not load market data',
-			);
-		} finally {
-			setLoading(false);
-			setRefreshing(false);
-		}
-	}, []);
+		},
+		[],
+	);
 
 	useEffect(() => {
-		void load(tab);
+		const limit = expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE;
+		void load(tab, false, limit);
 		const id = setInterval(() => {
-			void load(tab, true);
+			void load(
+				tab,
+				true,
+				expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE,
+			);
 		}, REFRESH_MS);
 		return () => clearInterval(id);
-	}, [tab, load]);
+	}, [tab, load, expanded, previewLimit]);
 
-	useEffect(() => {
-		const other: MarketType = tab === 'crypto' ? 'stocks' : 'crypto';
-		const hasOther = other === 'crypto' ? crypto.length : stocks.length;
-		if (hasOther === 0) {
-			void load(other, true);
-		}
-	}, [tab, crypto.length, stocks.length, load]);
-
-	const limit = previewLimit && !expanded ? previewLimit : undefined;
+	const limit = expanded ? loadedLimit : previewLimit ?? MARKET_PAGE_SIZE;
 	const cryptoShown = limit ? crypto.slice(0, limit) : crypto;
 	const stocksShown = limit ? stocks.slice(0, limit) : stocks;
-	const fullCount = tab === 'crypto' ? crypto.length : stocks.length;
-	const canExpand = Boolean(previewLimit && fullCount > previewLimit);
+	const asiaShown = limit ? asia.slice(0, limit) : asia;
+	const canExpand = Boolean(
+		previewLimit && (!expanded || loadedLimit < MAX_MARKET_ASSETS),
+	);
 
 	return (
 		<section className='w-full space-y-4'>
@@ -342,7 +373,13 @@ export function MarketWatch({
 				</div>
 				<button
 					type='button'
-					onClick={() => void load(tab, true)}
+					onClick={() =>
+						void load(
+							tab,
+							true,
+							expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE,
+						)
+					}
 					disabled={loading || refreshing}
 					className='inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 disabled:opacity-50'
 				>
@@ -359,12 +396,14 @@ export function MarketWatch({
 				onValueChange={(value) => {
 					setTab(value as MarketType);
 					setExpanded(false);
+					setLoadedLimit(MARKET_PAGE_SIZE);
 				}}
 				className='w-full'
 			>
-				<TabsList className='grid w-full max-w-xs grid-cols-2'>
+				<TabsList className='grid w-full max-w-md grid-cols-3'>
 					<TabsTrigger value='crypto'>Crypto</TabsTrigger>
 					<TabsTrigger value='stocks'>Stocks</TabsTrigger>
+					<TabsTrigger value='asia'>Asia</TabsTrigger>
 				</TabsList>
 				<TabsContent value='crypto' className='mt-3'>
 					<div className='overflow-hidden rounded-2xl border border-border bg-card shadow-sm'>
@@ -374,6 +413,18 @@ export function MarketWatch({
 							error={error}
 							changeLabel='24h'
 							trendLabel='7d trend'
+							rowHref={rowHref}
+						/>
+					</div>
+				</TabsContent>
+				<TabsContent value='asia' className='mt-3'>
+					<div className='overflow-hidden rounded-2xl border border-border bg-card shadow-sm'>
+						<MarketList
+							assets={asiaShown}
+							loading={loading && tab === 'asia' && asia.length === 0}
+							error={error}
+							changeLabel='Today'
+							trendLabel='5d trend'
 							rowHref={rowHref}
 						/>
 					</div>
@@ -396,10 +447,41 @@ export function MarketWatch({
 				<div className='flex justify-center'>
 					<button
 						type='button'
-						onClick={() => setExpanded((v) => !v)}
-						className='text-xs font-medium text-brand hover:underline'
+						disabled={loading || refreshing}
+						onClick={() => {
+							if (!expanded) {
+								setExpanded(true);
+								setLoadedLimit(MARKET_PAGE_SIZE);
+								return;
+							}
+							const offset = loadedLimit;
+							void load(tab, false, MARKET_PAGE_SIZE, offset).then(
+								(success) => {
+									if (success) {
+										setLoadedLimit((current) =>
+											Math.min(
+												current + MARKET_PAGE_SIZE,
+												MAX_MARKET_ASSETS,
+											),
+										);
+									}
+								},
+							);
+						}}
+						className='text-xs font-medium text-brand hover:underline disabled:cursor-not-allowed disabled:opacity-50'
 					>
-						{expanded ? 'Show less' : `View all markets (${fullCount})`}
+						{expanded ? 'Load more markets' : 'View all markets'}
+					</button>
+				</div>
+			) : null}
+			{expanded ? (
+				<div className='flex justify-center'>
+					<button
+						type='button'
+						onClick={() => setExpanded(false)}
+						className='text-xs font-medium text-muted-foreground hover:text-foreground'
+					>
+						Show preview
 					</button>
 				</div>
 			) : null}

@@ -83,6 +83,16 @@ export type PaymentMethod = $Result.DefaultSelection<Prisma.$PaymentMethodPayloa
  * 
  */
 export type Session = $Result.DefaultSelection<Prisma.$SessionPayload>
+/**
+ * Model SupportConversation
+ * 
+ */
+export type SupportConversation = $Result.DefaultSelection<Prisma.$SupportConversationPayload>
+/**
+ * Model SupportConversationMessage
+ * 
+ */
+export type SupportConversationMessage = $Result.DefaultSelection<Prisma.$SupportConversationMessagePayload>
 
 /**
  * Enums
@@ -359,6 +369,26 @@ export class PrismaClient<
     * ```
     */
   get session(): Prisma.SessionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supportConversation`: Exposes CRUD operations for the **SupportConversation** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupportConversations
+    * const supportConversations = await prisma.supportConversation.findMany()
+    * ```
+    */
+  get supportConversation(): Prisma.SupportConversationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supportConversationMessage`: Exposes CRUD operations for the **SupportConversationMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupportConversationMessages
+    * const supportConversationMessages = await prisma.supportConversationMessage.findMany()
+    * ```
+    */
+  get supportConversationMessage(): Prisma.SupportConversationMessageDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -813,7 +843,9 @@ export namespace Prisma {
     AdminSession: 'AdminSession',
     Transaction: 'Transaction',
     PaymentMethod: 'PaymentMethod',
-    Session: 'Session'
+    Session: 'Session',
+    SupportConversation: 'SupportConversation',
+    SupportConversationMessage: 'SupportConversationMessage'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -832,7 +864,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "siteSettings" | "investmentPlan" | "userInvestmentPlan" | "trader" | "copyAsset" | "copySubscription" | "copyTrade" | "kyc" | "admin" | "adminSession" | "transaction" | "paymentMethod" | "session"
+      modelProps: "user" | "siteSettings" | "investmentPlan" | "userInvestmentPlan" | "trader" | "copyAsset" | "copySubscription" | "copyTrade" | "kyc" | "admin" | "adminSession" | "transaction" | "paymentMethod" | "session" | "supportConversation" | "supportConversationMessage"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1872,6 +1904,154 @@ export namespace Prisma {
           }
         }
       }
+      SupportConversation: {
+        payload: Prisma.$SupportConversationPayload<ExtArgs>
+        fields: Prisma.SupportConversationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupportConversationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupportConversationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          findFirst: {
+            args: Prisma.SupportConversationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupportConversationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          findMany: {
+            args: Prisma.SupportConversationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>[]
+          }
+          create: {
+            args: Prisma.SupportConversationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          createMany: {
+            args: Prisma.SupportConversationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupportConversationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>[]
+          }
+          delete: {
+            args: Prisma.SupportConversationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          update: {
+            args: Prisma.SupportConversationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupportConversationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupportConversationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupportConversationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupportConversationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationPayload>
+          }
+          aggregate: {
+            args: Prisma.SupportConversationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupportConversation>
+          }
+          groupBy: {
+            args: Prisma.SupportConversationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupportConversationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupportConversationCountArgs<ExtArgs>
+            result: $Utils.Optional<SupportConversationCountAggregateOutputType> | number
+          }
+        }
+      }
+      SupportConversationMessage: {
+        payload: Prisma.$SupportConversationMessagePayload<ExtArgs>
+        fields: Prisma.SupportConversationMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupportConversationMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupportConversationMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.SupportConversationMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupportConversationMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          findMany: {
+            args: Prisma.SupportConversationMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>[]
+          }
+          create: {
+            args: Prisma.SupportConversationMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          createMany: {
+            args: Prisma.SupportConversationMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupportConversationMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.SupportConversationMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          update: {
+            args: Prisma.SupportConversationMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.SupportConversationMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupportConversationMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupportConversationMessageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>[]
+          }
+          upsert: {
+            args: Prisma.SupportConversationMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupportConversationMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.SupportConversationMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupportConversationMessage>
+          }
+          groupBy: {
+            args: Prisma.SupportConversationMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupportConversationMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupportConversationMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<SupportConversationMessageCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1982,6 +2162,8 @@ export namespace Prisma {
     transaction?: TransactionOmit
     paymentMethod?: PaymentMethodOmit
     session?: SessionOmit
+    supportConversation?: SupportConversationOmit
+    supportConversationMessage?: SupportConversationMessageOmit
   }
 
   /* Types for Logging */
@@ -2263,6 +2445,37 @@ export namespace Prisma {
    */
   export type AdminCountOutputTypeCountSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AdminSessionWhereInput
+  }
+
+
+  /**
+   * Count Type SupportConversationCountOutputType
+   */
+
+  export type SupportConversationCountOutputType = {
+    messages: number
+  }
+
+  export type SupportConversationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | SupportConversationCountOutputTypeCountMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SupportConversationCountOutputType without action
+   */
+  export type SupportConversationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationCountOutputType
+     */
+    select?: SupportConversationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SupportConversationCountOutputType without action
+   */
+  export type SupportConversationCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupportConversationMessageWhereInput
   }
 
 
@@ -18835,6 +19048,2238 @@ export namespace Prisma {
 
 
   /**
+   * Model SupportConversation
+   */
+
+  export type AggregateSupportConversation = {
+    _count: SupportConversationCountAggregateOutputType | null
+    _min: SupportConversationMinAggregateOutputType | null
+    _max: SupportConversationMaxAggregateOutputType | null
+  }
+
+  export type SupportConversationMinAggregateOutputType = {
+    id: string | null
+    providerEmailId: string | null
+    messageId: string | null
+    senderEmail: string | null
+    senderName: string | null
+    subject: string | null
+    receivedAt: Date | null
+    isRead: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SupportConversationMaxAggregateOutputType = {
+    id: string | null
+    providerEmailId: string | null
+    messageId: string | null
+    senderEmail: string | null
+    senderName: string | null
+    subject: string | null
+    receivedAt: Date | null
+    isRead: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SupportConversationCountAggregateOutputType = {
+    id: number
+    providerEmailId: number
+    messageId: number
+    senderEmail: number
+    senderName: number
+    subject: number
+    receivedAt: number
+    isRead: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SupportConversationMinAggregateInputType = {
+    id?: true
+    providerEmailId?: true
+    messageId?: true
+    senderEmail?: true
+    senderName?: true
+    subject?: true
+    receivedAt?: true
+    isRead?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SupportConversationMaxAggregateInputType = {
+    id?: true
+    providerEmailId?: true
+    messageId?: true
+    senderEmail?: true
+    senderName?: true
+    subject?: true
+    receivedAt?: true
+    isRead?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SupportConversationCountAggregateInputType = {
+    id?: true
+    providerEmailId?: true
+    messageId?: true
+    senderEmail?: true
+    senderName?: true
+    subject?: true
+    receivedAt?: true
+    isRead?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SupportConversationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportConversation to aggregate.
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversations to fetch.
+     */
+    orderBy?: SupportConversationOrderByWithRelationInput | SupportConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupportConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupportConversations
+    **/
+    _count?: true | SupportConversationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupportConversationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupportConversationMaxAggregateInputType
+  }
+
+  export type GetSupportConversationAggregateType<T extends SupportConversationAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupportConversation]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupportConversation[P]>
+      : GetScalarType<T[P], AggregateSupportConversation[P]>
+  }
+
+
+
+
+  export type SupportConversationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupportConversationWhereInput
+    orderBy?: SupportConversationOrderByWithAggregationInput | SupportConversationOrderByWithAggregationInput[]
+    by: SupportConversationScalarFieldEnum[] | SupportConversationScalarFieldEnum
+    having?: SupportConversationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupportConversationCountAggregateInputType | true
+    _min?: SupportConversationMinAggregateInputType
+    _max?: SupportConversationMaxAggregateInputType
+  }
+
+  export type SupportConversationGroupByOutputType = {
+    id: string
+    providerEmailId: string
+    messageId: string | null
+    senderEmail: string
+    senderName: string | null
+    subject: string
+    receivedAt: Date
+    isRead: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: SupportConversationCountAggregateOutputType | null
+    _min: SupportConversationMinAggregateOutputType | null
+    _max: SupportConversationMaxAggregateOutputType | null
+  }
+
+  type GetSupportConversationGroupByPayload<T extends SupportConversationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupportConversationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupportConversationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupportConversationGroupByOutputType[P]>
+            : GetScalarType<T[P], SupportConversationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupportConversationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    providerEmailId?: boolean
+    messageId?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    subject?: boolean
+    receivedAt?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    messages?: boolean | SupportConversation$messagesArgs<ExtArgs>
+    _count?: boolean | SupportConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supportConversation"]>
+
+  export type SupportConversationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    providerEmailId?: boolean
+    messageId?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    subject?: boolean
+    receivedAt?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["supportConversation"]>
+
+  export type SupportConversationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    providerEmailId?: boolean
+    messageId?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    subject?: boolean
+    receivedAt?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["supportConversation"]>
+
+  export type SupportConversationSelectScalar = {
+    id?: boolean
+    providerEmailId?: boolean
+    messageId?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    subject?: boolean
+    receivedAt?: boolean
+    isRead?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SupportConversationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "providerEmailId" | "messageId" | "senderEmail" | "senderName" | "subject" | "receivedAt" | "isRead" | "createdAt" | "updatedAt", ExtArgs["result"]["supportConversation"]>
+  export type SupportConversationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | SupportConversation$messagesArgs<ExtArgs>
+    _count?: boolean | SupportConversationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SupportConversationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SupportConversationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SupportConversationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupportConversation"
+    objects: {
+      messages: Prisma.$SupportConversationMessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      providerEmailId: string
+      messageId: string | null
+      senderEmail: string
+      senderName: string | null
+      subject: string
+      receivedAt: Date
+      isRead: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["supportConversation"]>
+    composites: {}
+  }
+
+  type SupportConversationGetPayload<S extends boolean | null | undefined | SupportConversationDefaultArgs> = $Result.GetResult<Prisma.$SupportConversationPayload, S>
+
+  type SupportConversationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupportConversationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupportConversationCountAggregateInputType | true
+    }
+
+  export interface SupportConversationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupportConversation'], meta: { name: 'SupportConversation' } }
+    /**
+     * Find zero or one SupportConversation that matches the filter.
+     * @param {SupportConversationFindUniqueArgs} args - Arguments to find a SupportConversation
+     * @example
+     * // Get one SupportConversation
+     * const supportConversation = await prisma.supportConversation.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupportConversationFindUniqueArgs>(args: SelectSubset<T, SupportConversationFindUniqueArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupportConversation that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupportConversationFindUniqueOrThrowArgs} args - Arguments to find a SupportConversation
+     * @example
+     * // Get one SupportConversation
+     * const supportConversation = await prisma.supportConversation.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupportConversationFindUniqueOrThrowArgs>(args: SelectSubset<T, SupportConversationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportConversation that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationFindFirstArgs} args - Arguments to find a SupportConversation
+     * @example
+     * // Get one SupportConversation
+     * const supportConversation = await prisma.supportConversation.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupportConversationFindFirstArgs>(args?: SelectSubset<T, SupportConversationFindFirstArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportConversation that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationFindFirstOrThrowArgs} args - Arguments to find a SupportConversation
+     * @example
+     * // Get one SupportConversation
+     * const supportConversation = await prisma.supportConversation.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupportConversationFindFirstOrThrowArgs>(args?: SelectSubset<T, SupportConversationFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupportConversations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupportConversations
+     * const supportConversations = await prisma.supportConversation.findMany()
+     * 
+     * // Get first 10 SupportConversations
+     * const supportConversations = await prisma.supportConversation.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supportConversationWithIdOnly = await prisma.supportConversation.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupportConversationFindManyArgs>(args?: SelectSubset<T, SupportConversationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupportConversation.
+     * @param {SupportConversationCreateArgs} args - Arguments to create a SupportConversation.
+     * @example
+     * // Create one SupportConversation
+     * const SupportConversation = await prisma.supportConversation.create({
+     *   data: {
+     *     // ... data to create a SupportConversation
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupportConversationCreateArgs>(args: SelectSubset<T, SupportConversationCreateArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupportConversations.
+     * @param {SupportConversationCreateManyArgs} args - Arguments to create many SupportConversations.
+     * @example
+     * // Create many SupportConversations
+     * const supportConversation = await prisma.supportConversation.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupportConversationCreateManyArgs>(args?: SelectSubset<T, SupportConversationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupportConversations and returns the data saved in the database.
+     * @param {SupportConversationCreateManyAndReturnArgs} args - Arguments to create many SupportConversations.
+     * @example
+     * // Create many SupportConversations
+     * const supportConversation = await prisma.supportConversation.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupportConversations and only return the `id`
+     * const supportConversationWithIdOnly = await prisma.supportConversation.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupportConversationCreateManyAndReturnArgs>(args?: SelectSubset<T, SupportConversationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupportConversation.
+     * @param {SupportConversationDeleteArgs} args - Arguments to delete one SupportConversation.
+     * @example
+     * // Delete one SupportConversation
+     * const SupportConversation = await prisma.supportConversation.delete({
+     *   where: {
+     *     // ... filter to delete one SupportConversation
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupportConversationDeleteArgs>(args: SelectSubset<T, SupportConversationDeleteArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupportConversation.
+     * @param {SupportConversationUpdateArgs} args - Arguments to update one SupportConversation.
+     * @example
+     * // Update one SupportConversation
+     * const supportConversation = await prisma.supportConversation.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupportConversationUpdateArgs>(args: SelectSubset<T, SupportConversationUpdateArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupportConversations.
+     * @param {SupportConversationDeleteManyArgs} args - Arguments to filter SupportConversations to delete.
+     * @example
+     * // Delete a few SupportConversations
+     * const { count } = await prisma.supportConversation.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupportConversationDeleteManyArgs>(args?: SelectSubset<T, SupportConversationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportConversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupportConversations
+     * const supportConversation = await prisma.supportConversation.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupportConversationUpdateManyArgs>(args: SelectSubset<T, SupportConversationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportConversations and returns the data updated in the database.
+     * @param {SupportConversationUpdateManyAndReturnArgs} args - Arguments to update many SupportConversations.
+     * @example
+     * // Update many SupportConversations
+     * const supportConversation = await prisma.supportConversation.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupportConversations and only return the `id`
+     * const supportConversationWithIdOnly = await prisma.supportConversation.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupportConversationUpdateManyAndReturnArgs>(args: SelectSubset<T, SupportConversationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupportConversation.
+     * @param {SupportConversationUpsertArgs} args - Arguments to update or create a SupportConversation.
+     * @example
+     * // Update or create a SupportConversation
+     * const supportConversation = await prisma.supportConversation.upsert({
+     *   create: {
+     *     // ... data to create a SupportConversation
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupportConversation we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupportConversationUpsertArgs>(args: SelectSubset<T, SupportConversationUpsertArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupportConversations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationCountArgs} args - Arguments to filter SupportConversations to count.
+     * @example
+     * // Count the number of SupportConversations
+     * const count = await prisma.supportConversation.count({
+     *   where: {
+     *     // ... the filter for the SupportConversations we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupportConversationCountArgs>(
+      args?: Subset<T, SupportConversationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupportConversationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupportConversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupportConversationAggregateArgs>(args: Subset<T, SupportConversationAggregateArgs>): Prisma.PrismaPromise<GetSupportConversationAggregateType<T>>
+
+    /**
+     * Group by SupportConversation.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupportConversationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupportConversationGroupByArgs['orderBy'] }
+        : { orderBy?: SupportConversationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupportConversationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupportConversationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupportConversation model
+   */
+  readonly fields: SupportConversationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupportConversation.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupportConversationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    messages<T extends SupportConversation$messagesArgs<ExtArgs> = {}>(args?: Subset<T, SupportConversation$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupportConversation model
+   */
+  interface SupportConversationFieldRefs {
+    readonly id: FieldRef<"SupportConversation", 'String'>
+    readonly providerEmailId: FieldRef<"SupportConversation", 'String'>
+    readonly messageId: FieldRef<"SupportConversation", 'String'>
+    readonly senderEmail: FieldRef<"SupportConversation", 'String'>
+    readonly senderName: FieldRef<"SupportConversation", 'String'>
+    readonly subject: FieldRef<"SupportConversation", 'String'>
+    readonly receivedAt: FieldRef<"SupportConversation", 'DateTime'>
+    readonly isRead: FieldRef<"SupportConversation", 'Boolean'>
+    readonly createdAt: FieldRef<"SupportConversation", 'DateTime'>
+    readonly updatedAt: FieldRef<"SupportConversation", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupportConversation findUnique
+   */
+  export type SupportConversationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversation to fetch.
+     */
+    where: SupportConversationWhereUniqueInput
+  }
+
+  /**
+   * SupportConversation findUniqueOrThrow
+   */
+  export type SupportConversationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversation to fetch.
+     */
+    where: SupportConversationWhereUniqueInput
+  }
+
+  /**
+   * SupportConversation findFirst
+   */
+  export type SupportConversationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversation to fetch.
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversations to fetch.
+     */
+    orderBy?: SupportConversationOrderByWithRelationInput | SupportConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportConversations.
+     */
+    cursor?: SupportConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportConversations.
+     */
+    distinct?: SupportConversationScalarFieldEnum | SupportConversationScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversation findFirstOrThrow
+   */
+  export type SupportConversationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversation to fetch.
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversations to fetch.
+     */
+    orderBy?: SupportConversationOrderByWithRelationInput | SupportConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportConversations.
+     */
+    cursor?: SupportConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportConversations.
+     */
+    distinct?: SupportConversationScalarFieldEnum | SupportConversationScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversation findMany
+   */
+  export type SupportConversationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversations to fetch.
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversations to fetch.
+     */
+    orderBy?: SupportConversationOrderByWithRelationInput | SupportConversationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupportConversations.
+     */
+    cursor?: SupportConversationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversations.
+     */
+    skip?: number
+    distinct?: SupportConversationScalarFieldEnum | SupportConversationScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversation create
+   */
+  export type SupportConversationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupportConversation.
+     */
+    data: XOR<SupportConversationCreateInput, SupportConversationUncheckedCreateInput>
+  }
+
+  /**
+   * SupportConversation createMany
+   */
+  export type SupportConversationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupportConversations.
+     */
+    data: SupportConversationCreateManyInput | SupportConversationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupportConversation createManyAndReturn
+   */
+  export type SupportConversationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupportConversations.
+     */
+    data: SupportConversationCreateManyInput | SupportConversationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupportConversation update
+   */
+  export type SupportConversationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupportConversation.
+     */
+    data: XOR<SupportConversationUpdateInput, SupportConversationUncheckedUpdateInput>
+    /**
+     * Choose, which SupportConversation to update.
+     */
+    where: SupportConversationWhereUniqueInput
+  }
+
+  /**
+   * SupportConversation updateMany
+   */
+  export type SupportConversationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupportConversations.
+     */
+    data: XOR<SupportConversationUpdateManyMutationInput, SupportConversationUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportConversations to update
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * Limit how many SupportConversations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportConversation updateManyAndReturn
+   */
+  export type SupportConversationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * The data used to update SupportConversations.
+     */
+    data: XOR<SupportConversationUpdateManyMutationInput, SupportConversationUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportConversations to update
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * Limit how many SupportConversations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportConversation upsert
+   */
+  export type SupportConversationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupportConversation to update in case it exists.
+     */
+    where: SupportConversationWhereUniqueInput
+    /**
+     * In case the SupportConversation found by the `where` argument doesn't exist, create a new SupportConversation with this data.
+     */
+    create: XOR<SupportConversationCreateInput, SupportConversationUncheckedCreateInput>
+    /**
+     * In case the SupportConversation was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupportConversationUpdateInput, SupportConversationUncheckedUpdateInput>
+  }
+
+  /**
+   * SupportConversation delete
+   */
+  export type SupportConversationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+    /**
+     * Filter which SupportConversation to delete.
+     */
+    where: SupportConversationWhereUniqueInput
+  }
+
+  /**
+   * SupportConversation deleteMany
+   */
+  export type SupportConversationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportConversations to delete
+     */
+    where?: SupportConversationWhereInput
+    /**
+     * Limit how many SupportConversations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportConversation.messages
+   */
+  export type SupportConversation$messagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    where?: SupportConversationMessageWhereInput
+    orderBy?: SupportConversationMessageOrderByWithRelationInput | SupportConversationMessageOrderByWithRelationInput[]
+    cursor?: SupportConversationMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SupportConversationMessageScalarFieldEnum | SupportConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversation without action
+   */
+  export type SupportConversationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversation
+     */
+    select?: SupportConversationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversation
+     */
+    omit?: SupportConversationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SupportConversationMessage
+   */
+
+  export type AggregateSupportConversationMessage = {
+    _count: SupportConversationMessageCountAggregateOutputType | null
+    _min: SupportConversationMessageMinAggregateOutputType | null
+    _max: SupportConversationMessageMaxAggregateOutputType | null
+  }
+
+  export type SupportConversationMessageMinAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    providerId: string | null
+    direction: string | null
+    senderEmail: string | null
+    senderName: string | null
+    body: string | null
+    createdAt: Date | null
+  }
+
+  export type SupportConversationMessageMaxAggregateOutputType = {
+    id: string | null
+    conversationId: string | null
+    providerId: string | null
+    direction: string | null
+    senderEmail: string | null
+    senderName: string | null
+    body: string | null
+    createdAt: Date | null
+  }
+
+  export type SupportConversationMessageCountAggregateOutputType = {
+    id: number
+    conversationId: number
+    providerId: number
+    direction: number
+    senderEmail: number
+    senderName: number
+    body: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SupportConversationMessageMinAggregateInputType = {
+    id?: true
+    conversationId?: true
+    providerId?: true
+    direction?: true
+    senderEmail?: true
+    senderName?: true
+    body?: true
+    createdAt?: true
+  }
+
+  export type SupportConversationMessageMaxAggregateInputType = {
+    id?: true
+    conversationId?: true
+    providerId?: true
+    direction?: true
+    senderEmail?: true
+    senderName?: true
+    body?: true
+    createdAt?: true
+  }
+
+  export type SupportConversationMessageCountAggregateInputType = {
+    id?: true
+    conversationId?: true
+    providerId?: true
+    direction?: true
+    senderEmail?: true
+    senderName?: true
+    body?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SupportConversationMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportConversationMessage to aggregate.
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversationMessages to fetch.
+     */
+    orderBy?: SupportConversationMessageOrderByWithRelationInput | SupportConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupportConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupportConversationMessages
+    **/
+    _count?: true | SupportConversationMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupportConversationMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupportConversationMessageMaxAggregateInputType
+  }
+
+  export type GetSupportConversationMessageAggregateType<T extends SupportConversationMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupportConversationMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupportConversationMessage[P]>
+      : GetScalarType<T[P], AggregateSupportConversationMessage[P]>
+  }
+
+
+
+
+  export type SupportConversationMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupportConversationMessageWhereInput
+    orderBy?: SupportConversationMessageOrderByWithAggregationInput | SupportConversationMessageOrderByWithAggregationInput[]
+    by: SupportConversationMessageScalarFieldEnum[] | SupportConversationMessageScalarFieldEnum
+    having?: SupportConversationMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupportConversationMessageCountAggregateInputType | true
+    _min?: SupportConversationMessageMinAggregateInputType
+    _max?: SupportConversationMessageMaxAggregateInputType
+  }
+
+  export type SupportConversationMessageGroupByOutputType = {
+    id: string
+    conversationId: string
+    providerId: string | null
+    direction: string
+    senderEmail: string
+    senderName: string | null
+    body: string
+    createdAt: Date
+    _count: SupportConversationMessageCountAggregateOutputType | null
+    _min: SupportConversationMessageMinAggregateOutputType | null
+    _max: SupportConversationMessageMaxAggregateOutputType | null
+  }
+
+  type GetSupportConversationMessageGroupByPayload<T extends SupportConversationMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupportConversationMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupportConversationMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupportConversationMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], SupportConversationMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupportConversationMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    providerId?: boolean
+    direction?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    body?: boolean
+    createdAt?: boolean
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supportConversationMessage"]>
+
+  export type SupportConversationMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    providerId?: boolean
+    direction?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    body?: boolean
+    createdAt?: boolean
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supportConversationMessage"]>
+
+  export type SupportConversationMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    conversationId?: boolean
+    providerId?: boolean
+    direction?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    body?: boolean
+    createdAt?: boolean
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supportConversationMessage"]>
+
+  export type SupportConversationMessageSelectScalar = {
+    id?: boolean
+    conversationId?: boolean
+    providerId?: boolean
+    direction?: boolean
+    senderEmail?: boolean
+    senderName?: boolean
+    body?: boolean
+    createdAt?: boolean
+  }
+
+  export type SupportConversationMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "conversationId" | "providerId" | "direction" | "senderEmail" | "senderName" | "body" | "createdAt", ExtArgs["result"]["supportConversationMessage"]>
+  export type SupportConversationMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }
+  export type SupportConversationMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }
+  export type SupportConversationMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    conversation?: boolean | SupportConversationDefaultArgs<ExtArgs>
+  }
+
+  export type $SupportConversationMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupportConversationMessage"
+    objects: {
+      conversation: Prisma.$SupportConversationPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      conversationId: string
+      providerId: string | null
+      direction: string
+      senderEmail: string
+      senderName: string | null
+      body: string
+      createdAt: Date
+    }, ExtArgs["result"]["supportConversationMessage"]>
+    composites: {}
+  }
+
+  type SupportConversationMessageGetPayload<S extends boolean | null | undefined | SupportConversationMessageDefaultArgs> = $Result.GetResult<Prisma.$SupportConversationMessagePayload, S>
+
+  type SupportConversationMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupportConversationMessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupportConversationMessageCountAggregateInputType | true
+    }
+
+  export interface SupportConversationMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupportConversationMessage'], meta: { name: 'SupportConversationMessage' } }
+    /**
+     * Find zero or one SupportConversationMessage that matches the filter.
+     * @param {SupportConversationMessageFindUniqueArgs} args - Arguments to find a SupportConversationMessage
+     * @example
+     * // Get one SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupportConversationMessageFindUniqueArgs>(args: SelectSubset<T, SupportConversationMessageFindUniqueArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupportConversationMessage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupportConversationMessageFindUniqueOrThrowArgs} args - Arguments to find a SupportConversationMessage
+     * @example
+     * // Get one SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupportConversationMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, SupportConversationMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportConversationMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageFindFirstArgs} args - Arguments to find a SupportConversationMessage
+     * @example
+     * // Get one SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupportConversationMessageFindFirstArgs>(args?: SelectSubset<T, SupportConversationMessageFindFirstArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupportConversationMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageFindFirstOrThrowArgs} args - Arguments to find a SupportConversationMessage
+     * @example
+     * // Get one SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupportConversationMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, SupportConversationMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupportConversationMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupportConversationMessages
+     * const supportConversationMessages = await prisma.supportConversationMessage.findMany()
+     * 
+     * // Get first 10 SupportConversationMessages
+     * const supportConversationMessages = await prisma.supportConversationMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supportConversationMessageWithIdOnly = await prisma.supportConversationMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupportConversationMessageFindManyArgs>(args?: SelectSubset<T, SupportConversationMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupportConversationMessage.
+     * @param {SupportConversationMessageCreateArgs} args - Arguments to create a SupportConversationMessage.
+     * @example
+     * // Create one SupportConversationMessage
+     * const SupportConversationMessage = await prisma.supportConversationMessage.create({
+     *   data: {
+     *     // ... data to create a SupportConversationMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupportConversationMessageCreateArgs>(args: SelectSubset<T, SupportConversationMessageCreateArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupportConversationMessages.
+     * @param {SupportConversationMessageCreateManyArgs} args - Arguments to create many SupportConversationMessages.
+     * @example
+     * // Create many SupportConversationMessages
+     * const supportConversationMessage = await prisma.supportConversationMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupportConversationMessageCreateManyArgs>(args?: SelectSubset<T, SupportConversationMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupportConversationMessages and returns the data saved in the database.
+     * @param {SupportConversationMessageCreateManyAndReturnArgs} args - Arguments to create many SupportConversationMessages.
+     * @example
+     * // Create many SupportConversationMessages
+     * const supportConversationMessage = await prisma.supportConversationMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupportConversationMessages and only return the `id`
+     * const supportConversationMessageWithIdOnly = await prisma.supportConversationMessage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupportConversationMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, SupportConversationMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupportConversationMessage.
+     * @param {SupportConversationMessageDeleteArgs} args - Arguments to delete one SupportConversationMessage.
+     * @example
+     * // Delete one SupportConversationMessage
+     * const SupportConversationMessage = await prisma.supportConversationMessage.delete({
+     *   where: {
+     *     // ... filter to delete one SupportConversationMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupportConversationMessageDeleteArgs>(args: SelectSubset<T, SupportConversationMessageDeleteArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupportConversationMessage.
+     * @param {SupportConversationMessageUpdateArgs} args - Arguments to update one SupportConversationMessage.
+     * @example
+     * // Update one SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupportConversationMessageUpdateArgs>(args: SelectSubset<T, SupportConversationMessageUpdateArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupportConversationMessages.
+     * @param {SupportConversationMessageDeleteManyArgs} args - Arguments to filter SupportConversationMessages to delete.
+     * @example
+     * // Delete a few SupportConversationMessages
+     * const { count } = await prisma.supportConversationMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupportConversationMessageDeleteManyArgs>(args?: SelectSubset<T, SupportConversationMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportConversationMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupportConversationMessages
+     * const supportConversationMessage = await prisma.supportConversationMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupportConversationMessageUpdateManyArgs>(args: SelectSubset<T, SupportConversationMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupportConversationMessages and returns the data updated in the database.
+     * @param {SupportConversationMessageUpdateManyAndReturnArgs} args - Arguments to update many SupportConversationMessages.
+     * @example
+     * // Update many SupportConversationMessages
+     * const supportConversationMessage = await prisma.supportConversationMessage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupportConversationMessages and only return the `id`
+     * const supportConversationMessageWithIdOnly = await prisma.supportConversationMessage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupportConversationMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, SupportConversationMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupportConversationMessage.
+     * @param {SupportConversationMessageUpsertArgs} args - Arguments to update or create a SupportConversationMessage.
+     * @example
+     * // Update or create a SupportConversationMessage
+     * const supportConversationMessage = await prisma.supportConversationMessage.upsert({
+     *   create: {
+     *     // ... data to create a SupportConversationMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupportConversationMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupportConversationMessageUpsertArgs>(args: SelectSubset<T, SupportConversationMessageUpsertArgs<ExtArgs>>): Prisma__SupportConversationMessageClient<$Result.GetResult<Prisma.$SupportConversationMessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupportConversationMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageCountArgs} args - Arguments to filter SupportConversationMessages to count.
+     * @example
+     * // Count the number of SupportConversationMessages
+     * const count = await prisma.supportConversationMessage.count({
+     *   where: {
+     *     // ... the filter for the SupportConversationMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupportConversationMessageCountArgs>(
+      args?: Subset<T, SupportConversationMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupportConversationMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupportConversationMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupportConversationMessageAggregateArgs>(args: Subset<T, SupportConversationMessageAggregateArgs>): Prisma.PrismaPromise<GetSupportConversationMessageAggregateType<T>>
+
+    /**
+     * Group by SupportConversationMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupportConversationMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupportConversationMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupportConversationMessageGroupByArgs['orderBy'] }
+        : { orderBy?: SupportConversationMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupportConversationMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupportConversationMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupportConversationMessage model
+   */
+  readonly fields: SupportConversationMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupportConversationMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupportConversationMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    conversation<T extends SupportConversationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupportConversationDefaultArgs<ExtArgs>>): Prisma__SupportConversationClient<$Result.GetResult<Prisma.$SupportConversationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupportConversationMessage model
+   */
+  interface SupportConversationMessageFieldRefs {
+    readonly id: FieldRef<"SupportConversationMessage", 'String'>
+    readonly conversationId: FieldRef<"SupportConversationMessage", 'String'>
+    readonly providerId: FieldRef<"SupportConversationMessage", 'String'>
+    readonly direction: FieldRef<"SupportConversationMessage", 'String'>
+    readonly senderEmail: FieldRef<"SupportConversationMessage", 'String'>
+    readonly senderName: FieldRef<"SupportConversationMessage", 'String'>
+    readonly body: FieldRef<"SupportConversationMessage", 'String'>
+    readonly createdAt: FieldRef<"SupportConversationMessage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupportConversationMessage findUnique
+   */
+  export type SupportConversationMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversationMessage to fetch.
+     */
+    where: SupportConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * SupportConversationMessage findUniqueOrThrow
+   */
+  export type SupportConversationMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversationMessage to fetch.
+     */
+    where: SupportConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * SupportConversationMessage findFirst
+   */
+  export type SupportConversationMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversationMessage to fetch.
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversationMessages to fetch.
+     */
+    orderBy?: SupportConversationMessageOrderByWithRelationInput | SupportConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportConversationMessages.
+     */
+    cursor?: SupportConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportConversationMessages.
+     */
+    distinct?: SupportConversationMessageScalarFieldEnum | SupportConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversationMessage findFirstOrThrow
+   */
+  export type SupportConversationMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversationMessage to fetch.
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversationMessages to fetch.
+     */
+    orderBy?: SupportConversationMessageOrderByWithRelationInput | SupportConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupportConversationMessages.
+     */
+    cursor?: SupportConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversationMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupportConversationMessages.
+     */
+    distinct?: SupportConversationMessageScalarFieldEnum | SupportConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversationMessage findMany
+   */
+  export type SupportConversationMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which SupportConversationMessages to fetch.
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupportConversationMessages to fetch.
+     */
+    orderBy?: SupportConversationMessageOrderByWithRelationInput | SupportConversationMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupportConversationMessages.
+     */
+    cursor?: SupportConversationMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupportConversationMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupportConversationMessages.
+     */
+    skip?: number
+    distinct?: SupportConversationMessageScalarFieldEnum | SupportConversationMessageScalarFieldEnum[]
+  }
+
+  /**
+   * SupportConversationMessage create
+   */
+  export type SupportConversationMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupportConversationMessage.
+     */
+    data: XOR<SupportConversationMessageCreateInput, SupportConversationMessageUncheckedCreateInput>
+  }
+
+  /**
+   * SupportConversationMessage createMany
+   */
+  export type SupportConversationMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupportConversationMessages.
+     */
+    data: SupportConversationMessageCreateManyInput | SupportConversationMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupportConversationMessage createManyAndReturn
+   */
+  export type SupportConversationMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupportConversationMessages.
+     */
+    data: SupportConversationMessageCreateManyInput | SupportConversationMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupportConversationMessage update
+   */
+  export type SupportConversationMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupportConversationMessage.
+     */
+    data: XOR<SupportConversationMessageUpdateInput, SupportConversationMessageUncheckedUpdateInput>
+    /**
+     * Choose, which SupportConversationMessage to update.
+     */
+    where: SupportConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * SupportConversationMessage updateMany
+   */
+  export type SupportConversationMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupportConversationMessages.
+     */
+    data: XOR<SupportConversationMessageUpdateManyMutationInput, SupportConversationMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportConversationMessages to update
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * Limit how many SupportConversationMessages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportConversationMessage updateManyAndReturn
+   */
+  export type SupportConversationMessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * The data used to update SupportConversationMessages.
+     */
+    data: XOR<SupportConversationMessageUpdateManyMutationInput, SupportConversationMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which SupportConversationMessages to update
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * Limit how many SupportConversationMessages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupportConversationMessage upsert
+   */
+  export type SupportConversationMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupportConversationMessage to update in case it exists.
+     */
+    where: SupportConversationMessageWhereUniqueInput
+    /**
+     * In case the SupportConversationMessage found by the `where` argument doesn't exist, create a new SupportConversationMessage with this data.
+     */
+    create: XOR<SupportConversationMessageCreateInput, SupportConversationMessageUncheckedCreateInput>
+    /**
+     * In case the SupportConversationMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupportConversationMessageUpdateInput, SupportConversationMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * SupportConversationMessage delete
+   */
+  export type SupportConversationMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+    /**
+     * Filter which SupportConversationMessage to delete.
+     */
+    where: SupportConversationMessageWhereUniqueInput
+  }
+
+  /**
+   * SupportConversationMessage deleteMany
+   */
+  export type SupportConversationMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupportConversationMessages to delete
+     */
+    where?: SupportConversationMessageWhereInput
+    /**
+     * Limit how many SupportConversationMessages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupportConversationMessage without action
+   */
+  export type SupportConversationMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupportConversationMessage
+     */
+    select?: SupportConversationMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupportConversationMessage
+     */
+    omit?: SupportConversationMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupportConversationMessageInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -19097,6 +21542,36 @@ export namespace Prisma {
   };
 
   export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+  export const SupportConversationScalarFieldEnum: {
+    id: 'id',
+    providerEmailId: 'providerEmailId',
+    messageId: 'messageId',
+    senderEmail: 'senderEmail',
+    senderName: 'senderName',
+    subject: 'subject',
+    receivedAt: 'receivedAt',
+    isRead: 'isRead',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SupportConversationScalarFieldEnum = (typeof SupportConversationScalarFieldEnum)[keyof typeof SupportConversationScalarFieldEnum]
+
+
+  export const SupportConversationMessageScalarFieldEnum: {
+    id: 'id',
+    conversationId: 'conversationId',
+    providerId: 'providerId',
+    direction: 'direction',
+    senderEmail: 'senderEmail',
+    senderName: 'senderName',
+    body: 'body',
+    createdAt: 'createdAt'
+  };
+
+  export type SupportConversationMessageScalarFieldEnum = (typeof SupportConversationMessageScalarFieldEnum)[keyof typeof SupportConversationMessageScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -20516,6 +22991,156 @@ export namespace Prisma {
     token?: StringWithAggregatesFilter<"Session"> | string
     expiresAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"Session"> | Date | string
+  }
+
+  export type SupportConversationWhereInput = {
+    AND?: SupportConversationWhereInput | SupportConversationWhereInput[]
+    OR?: SupportConversationWhereInput[]
+    NOT?: SupportConversationWhereInput | SupportConversationWhereInput[]
+    id?: StringFilter<"SupportConversation"> | string
+    providerEmailId?: StringFilter<"SupportConversation"> | string
+    messageId?: StringNullableFilter<"SupportConversation"> | string | null
+    senderEmail?: StringFilter<"SupportConversation"> | string
+    senderName?: StringNullableFilter<"SupportConversation"> | string | null
+    subject?: StringFilter<"SupportConversation"> | string
+    receivedAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    isRead?: BoolFilter<"SupportConversation"> | boolean
+    createdAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    updatedAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    messages?: SupportConversationMessageListRelationFilter
+  }
+
+  export type SupportConversationOrderByWithRelationInput = {
+    id?: SortOrder
+    providerEmailId?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    receivedAt?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    messages?: SupportConversationMessageOrderByRelationAggregateInput
+  }
+
+  export type SupportConversationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    providerEmailId?: string
+    messageId?: string
+    AND?: SupportConversationWhereInput | SupportConversationWhereInput[]
+    OR?: SupportConversationWhereInput[]
+    NOT?: SupportConversationWhereInput | SupportConversationWhereInput[]
+    senderEmail?: StringFilter<"SupportConversation"> | string
+    senderName?: StringNullableFilter<"SupportConversation"> | string | null
+    subject?: StringFilter<"SupportConversation"> | string
+    receivedAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    isRead?: BoolFilter<"SupportConversation"> | boolean
+    createdAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    updatedAt?: DateTimeFilter<"SupportConversation"> | Date | string
+    messages?: SupportConversationMessageListRelationFilter
+  }, "id" | "providerEmailId" | "messageId">
+
+  export type SupportConversationOrderByWithAggregationInput = {
+    id?: SortOrder
+    providerEmailId?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    receivedAt?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SupportConversationCountOrderByAggregateInput
+    _max?: SupportConversationMaxOrderByAggregateInput
+    _min?: SupportConversationMinOrderByAggregateInput
+  }
+
+  export type SupportConversationScalarWhereWithAggregatesInput = {
+    AND?: SupportConversationScalarWhereWithAggregatesInput | SupportConversationScalarWhereWithAggregatesInput[]
+    OR?: SupportConversationScalarWhereWithAggregatesInput[]
+    NOT?: SupportConversationScalarWhereWithAggregatesInput | SupportConversationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SupportConversation"> | string
+    providerEmailId?: StringWithAggregatesFilter<"SupportConversation"> | string
+    messageId?: StringNullableWithAggregatesFilter<"SupportConversation"> | string | null
+    senderEmail?: StringWithAggregatesFilter<"SupportConversation"> | string
+    senderName?: StringNullableWithAggregatesFilter<"SupportConversation"> | string | null
+    subject?: StringWithAggregatesFilter<"SupportConversation"> | string
+    receivedAt?: DateTimeWithAggregatesFilter<"SupportConversation"> | Date | string
+    isRead?: BoolWithAggregatesFilter<"SupportConversation"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"SupportConversation"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SupportConversation"> | Date | string
+  }
+
+  export type SupportConversationMessageWhereInput = {
+    AND?: SupportConversationMessageWhereInput | SupportConversationMessageWhereInput[]
+    OR?: SupportConversationMessageWhereInput[]
+    NOT?: SupportConversationMessageWhereInput | SupportConversationMessageWhereInput[]
+    id?: StringFilter<"SupportConversationMessage"> | string
+    conversationId?: StringFilter<"SupportConversationMessage"> | string
+    providerId?: StringNullableFilter<"SupportConversationMessage"> | string | null
+    direction?: StringFilter<"SupportConversationMessage"> | string
+    senderEmail?: StringFilter<"SupportConversationMessage"> | string
+    senderName?: StringNullableFilter<"SupportConversationMessage"> | string | null
+    body?: StringFilter<"SupportConversationMessage"> | string
+    createdAt?: DateTimeFilter<"SupportConversationMessage"> | Date | string
+    conversation?: XOR<SupportConversationScalarRelationFilter, SupportConversationWhereInput>
+  }
+
+  export type SupportConversationMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    direction?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrderInput | SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    conversation?: SupportConversationOrderByWithRelationInput
+  }
+
+  export type SupportConversationMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    providerId?: string
+    AND?: SupportConversationMessageWhereInput | SupportConversationMessageWhereInput[]
+    OR?: SupportConversationMessageWhereInput[]
+    NOT?: SupportConversationMessageWhereInput | SupportConversationMessageWhereInput[]
+    conversationId?: StringFilter<"SupportConversationMessage"> | string
+    direction?: StringFilter<"SupportConversationMessage"> | string
+    senderEmail?: StringFilter<"SupportConversationMessage"> | string
+    senderName?: StringNullableFilter<"SupportConversationMessage"> | string | null
+    body?: StringFilter<"SupportConversationMessage"> | string
+    createdAt?: DateTimeFilter<"SupportConversationMessage"> | Date | string
+    conversation?: XOR<SupportConversationScalarRelationFilter, SupportConversationWhereInput>
+  }, "id" | "providerId">
+
+  export type SupportConversationMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    providerId?: SortOrderInput | SortOrder
+    direction?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrderInput | SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+    _count?: SupportConversationMessageCountOrderByAggregateInput
+    _max?: SupportConversationMessageMaxOrderByAggregateInput
+    _min?: SupportConversationMessageMinOrderByAggregateInput
+  }
+
+  export type SupportConversationMessageScalarWhereWithAggregatesInput = {
+    AND?: SupportConversationMessageScalarWhereWithAggregatesInput | SupportConversationMessageScalarWhereWithAggregatesInput[]
+    OR?: SupportConversationMessageScalarWhereWithAggregatesInput[]
+    NOT?: SupportConversationMessageScalarWhereWithAggregatesInput | SupportConversationMessageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SupportConversationMessage"> | string
+    conversationId?: StringWithAggregatesFilter<"SupportConversationMessage"> | string
+    providerId?: StringNullableWithAggregatesFilter<"SupportConversationMessage"> | string | null
+    direction?: StringWithAggregatesFilter<"SupportConversationMessage"> | string
+    senderEmail?: StringWithAggregatesFilter<"SupportConversationMessage"> | string
+    senderName?: StringNullableWithAggregatesFilter<"SupportConversationMessage"> | string | null
+    body?: StringWithAggregatesFilter<"SupportConversationMessage"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"SupportConversationMessage"> | Date | string
   }
 
   export type UserCreateInput = {
@@ -22002,6 +24627,177 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SupportConversationCreateInput = {
+    id?: string
+    providerEmailId: string
+    messageId?: string | null
+    senderEmail: string
+    senderName?: string | null
+    subject: string
+    receivedAt: Date | string
+    isRead?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: SupportConversationMessageCreateNestedManyWithoutConversationInput
+  }
+
+  export type SupportConversationUncheckedCreateInput = {
+    id?: string
+    providerEmailId: string
+    messageId?: string | null
+    senderEmail: string
+    senderName?: string | null
+    subject: string
+    receivedAt: Date | string
+    isRead?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: SupportConversationMessageUncheckedCreateNestedManyWithoutConversationInput
+  }
+
+  export type SupportConversationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: SupportConversationMessageUpdateManyWithoutConversationNestedInput
+  }
+
+  export type SupportConversationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: SupportConversationMessageUncheckedUpdateManyWithoutConversationNestedInput
+  }
+
+  export type SupportConversationCreateManyInput = {
+    id?: string
+    providerEmailId: string
+    messageId?: string | null
+    senderEmail: string
+    senderName?: string | null
+    subject: string
+    receivedAt: Date | string
+    isRead?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SupportConversationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageCreateInput = {
+    id?: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+    conversation: SupportConversationCreateNestedOneWithoutMessagesInput
+  }
+
+  export type SupportConversationMessageUncheckedCreateInput = {
+    id?: string
+    conversationId: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type SupportConversationMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    conversation?: SupportConversationUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type SupportConversationMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageCreateManyInput = {
+    id?: string
+    conversationId: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type SupportConversationMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    conversationId?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -23103,6 +25899,93 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type SupportConversationMessageListRelationFilter = {
+    every?: SupportConversationMessageWhereInput
+    some?: SupportConversationMessageWhereInput
+    none?: SupportConversationMessageWhereInput
+  }
+
+  export type SupportConversationMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SupportConversationCountOrderByAggregateInput = {
+    id?: SortOrder
+    providerEmailId?: SortOrder
+    messageId?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    subject?: SortOrder
+    receivedAt?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupportConversationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    providerEmailId?: SortOrder
+    messageId?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    subject?: SortOrder
+    receivedAt?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupportConversationMinOrderByAggregateInput = {
+    id?: SortOrder
+    providerEmailId?: SortOrder
+    messageId?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    subject?: SortOrder
+    receivedAt?: SortOrder
+    isRead?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupportConversationScalarRelationFilter = {
+    is?: SupportConversationWhereInput
+    isNot?: SupportConversationWhereInput
+  }
+
+  export type SupportConversationMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    providerId?: SortOrder
+    direction?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupportConversationMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    providerId?: SortOrder
+    direction?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupportConversationMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    conversationId?: SortOrder
+    providerId?: SortOrder
+    direction?: SortOrder
+    senderEmail?: SortOrder
+    senderName?: SortOrder
+    body?: SortOrder
+    createdAt?: SortOrder
+  }
+
   export type SessionCreateNestedManyWithoutUserInput = {
     create?: XOR<SessionCreateWithoutUserInput, SessionUncheckedCreateWithoutUserInput> | SessionCreateWithoutUserInput[] | SessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: SessionCreateOrConnectWithoutUserInput | SessionCreateOrConnectWithoutUserInput[]
@@ -23777,6 +26660,62 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutSessionsInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutSessionsInput, UserUpdateWithoutSessionsInput>, UserUncheckedUpdateWithoutSessionsInput>
+  }
+
+  export type SupportConversationMessageCreateNestedManyWithoutConversationInput = {
+    create?: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput> | SupportConversationMessageCreateWithoutConversationInput[] | SupportConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: SupportConversationMessageCreateOrConnectWithoutConversationInput | SupportConversationMessageCreateOrConnectWithoutConversationInput[]
+    createMany?: SupportConversationMessageCreateManyConversationInputEnvelope
+    connect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+  }
+
+  export type SupportConversationMessageUncheckedCreateNestedManyWithoutConversationInput = {
+    create?: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput> | SupportConversationMessageCreateWithoutConversationInput[] | SupportConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: SupportConversationMessageCreateOrConnectWithoutConversationInput | SupportConversationMessageCreateOrConnectWithoutConversationInput[]
+    createMany?: SupportConversationMessageCreateManyConversationInputEnvelope
+    connect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+  }
+
+  export type SupportConversationMessageUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput> | SupportConversationMessageCreateWithoutConversationInput[] | SupportConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: SupportConversationMessageCreateOrConnectWithoutConversationInput | SupportConversationMessageCreateOrConnectWithoutConversationInput[]
+    upsert?: SupportConversationMessageUpsertWithWhereUniqueWithoutConversationInput | SupportConversationMessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: SupportConversationMessageCreateManyConversationInputEnvelope
+    set?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    disconnect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    delete?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    connect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    update?: SupportConversationMessageUpdateWithWhereUniqueWithoutConversationInput | SupportConversationMessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: SupportConversationMessageUpdateManyWithWhereWithoutConversationInput | SupportConversationMessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: SupportConversationMessageScalarWhereInput | SupportConversationMessageScalarWhereInput[]
+  }
+
+  export type SupportConversationMessageUncheckedUpdateManyWithoutConversationNestedInput = {
+    create?: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput> | SupportConversationMessageCreateWithoutConversationInput[] | SupportConversationMessageUncheckedCreateWithoutConversationInput[]
+    connectOrCreate?: SupportConversationMessageCreateOrConnectWithoutConversationInput | SupportConversationMessageCreateOrConnectWithoutConversationInput[]
+    upsert?: SupportConversationMessageUpsertWithWhereUniqueWithoutConversationInput | SupportConversationMessageUpsertWithWhereUniqueWithoutConversationInput[]
+    createMany?: SupportConversationMessageCreateManyConversationInputEnvelope
+    set?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    disconnect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    delete?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    connect?: SupportConversationMessageWhereUniqueInput | SupportConversationMessageWhereUniqueInput[]
+    update?: SupportConversationMessageUpdateWithWhereUniqueWithoutConversationInput | SupportConversationMessageUpdateWithWhereUniqueWithoutConversationInput[]
+    updateMany?: SupportConversationMessageUpdateManyWithWhereWithoutConversationInput | SupportConversationMessageUpdateManyWithWhereWithoutConversationInput[]
+    deleteMany?: SupportConversationMessageScalarWhereInput | SupportConversationMessageScalarWhereInput[]
+  }
+
+  export type SupportConversationCreateNestedOneWithoutMessagesInput = {
+    create?: XOR<SupportConversationCreateWithoutMessagesInput, SupportConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: SupportConversationCreateOrConnectWithoutMessagesInput
+    connect?: SupportConversationWhereUniqueInput
+  }
+
+  export type SupportConversationUpdateOneRequiredWithoutMessagesNestedInput = {
+    create?: XOR<SupportConversationCreateWithoutMessagesInput, SupportConversationUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: SupportConversationCreateOrConnectWithoutMessagesInput
+    upsert?: SupportConversationUpsertWithoutMessagesInput
+    connect?: SupportConversationWhereUniqueInput
+    update?: XOR<XOR<SupportConversationUpdateToOneWithWhereWithoutMessagesInput, SupportConversationUpdateWithoutMessagesInput>, SupportConversationUncheckedUpdateWithoutMessagesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -26121,6 +29060,134 @@ export namespace Prisma {
     userInvestmentPlans?: UserInvestmentPlanUncheckedUpdateManyWithoutUserNestedInput
   }
 
+  export type SupportConversationMessageCreateWithoutConversationInput = {
+    id?: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type SupportConversationMessageUncheckedCreateWithoutConversationInput = {
+    id?: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type SupportConversationMessageCreateOrConnectWithoutConversationInput = {
+    where: SupportConversationMessageWhereUniqueInput
+    create: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type SupportConversationMessageCreateManyConversationInputEnvelope = {
+    data: SupportConversationMessageCreateManyConversationInput | SupportConversationMessageCreateManyConversationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SupportConversationMessageUpsertWithWhereUniqueWithoutConversationInput = {
+    where: SupportConversationMessageWhereUniqueInput
+    update: XOR<SupportConversationMessageUpdateWithoutConversationInput, SupportConversationMessageUncheckedUpdateWithoutConversationInput>
+    create: XOR<SupportConversationMessageCreateWithoutConversationInput, SupportConversationMessageUncheckedCreateWithoutConversationInput>
+  }
+
+  export type SupportConversationMessageUpdateWithWhereUniqueWithoutConversationInput = {
+    where: SupportConversationMessageWhereUniqueInput
+    data: XOR<SupportConversationMessageUpdateWithoutConversationInput, SupportConversationMessageUncheckedUpdateWithoutConversationInput>
+  }
+
+  export type SupportConversationMessageUpdateManyWithWhereWithoutConversationInput = {
+    where: SupportConversationMessageScalarWhereInput
+    data: XOR<SupportConversationMessageUpdateManyMutationInput, SupportConversationMessageUncheckedUpdateManyWithoutConversationInput>
+  }
+
+  export type SupportConversationMessageScalarWhereInput = {
+    AND?: SupportConversationMessageScalarWhereInput | SupportConversationMessageScalarWhereInput[]
+    OR?: SupportConversationMessageScalarWhereInput[]
+    NOT?: SupportConversationMessageScalarWhereInput | SupportConversationMessageScalarWhereInput[]
+    id?: StringFilter<"SupportConversationMessage"> | string
+    conversationId?: StringFilter<"SupportConversationMessage"> | string
+    providerId?: StringNullableFilter<"SupportConversationMessage"> | string | null
+    direction?: StringFilter<"SupportConversationMessage"> | string
+    senderEmail?: StringFilter<"SupportConversationMessage"> | string
+    senderName?: StringNullableFilter<"SupportConversationMessage"> | string | null
+    body?: StringFilter<"SupportConversationMessage"> | string
+    createdAt?: DateTimeFilter<"SupportConversationMessage"> | Date | string
+  }
+
+  export type SupportConversationCreateWithoutMessagesInput = {
+    id?: string
+    providerEmailId: string
+    messageId?: string | null
+    senderEmail: string
+    senderName?: string | null
+    subject: string
+    receivedAt: Date | string
+    isRead?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SupportConversationUncheckedCreateWithoutMessagesInput = {
+    id?: string
+    providerEmailId: string
+    messageId?: string | null
+    senderEmail: string
+    senderName?: string | null
+    subject: string
+    receivedAt: Date | string
+    isRead?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SupportConversationCreateOrConnectWithoutMessagesInput = {
+    where: SupportConversationWhereUniqueInput
+    create: XOR<SupportConversationCreateWithoutMessagesInput, SupportConversationUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type SupportConversationUpsertWithoutMessagesInput = {
+    update: XOR<SupportConversationUpdateWithoutMessagesInput, SupportConversationUncheckedUpdateWithoutMessagesInput>
+    create: XOR<SupportConversationCreateWithoutMessagesInput, SupportConversationUncheckedCreateWithoutMessagesInput>
+    where?: SupportConversationWhereInput
+  }
+
+  export type SupportConversationUpdateToOneWithWhereWithoutMessagesInput = {
+    where?: SupportConversationWhereInput
+    data: XOR<SupportConversationUpdateWithoutMessagesInput, SupportConversationUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type SupportConversationUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationUncheckedUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerEmailId?: StringFieldUpdateOperationsInput | string
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    receivedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SessionCreateManyUserInput = {
     id?: string
     token: string
@@ -26772,6 +29839,46 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     token?: StringFieldUpdateOperationsInput | string
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageCreateManyConversationInput = {
+    id?: string
+    providerId?: string | null
+    direction: string
+    senderEmail: string
+    senderName?: string | null
+    body: string
+    createdAt?: Date | string
+  }
+
+  export type SupportConversationMessageUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageUncheckedUpdateWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupportConversationMessageUncheckedUpdateManyWithoutConversationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    providerId?: NullableStringFieldUpdateOperationsInput | string | null
+    direction?: StringFieldUpdateOperationsInput | string
+    senderEmail?: StringFieldUpdateOperationsInput | string
+    senderName?: NullableStringFieldUpdateOperationsInput | string | null
+    body?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

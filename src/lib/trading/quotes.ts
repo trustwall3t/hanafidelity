@@ -68,7 +68,7 @@ export async function fetchQuotesForCopyAssets(
 
   if (stockRows.length > 0) {
     const settled = await Promise.allSettled(
-      stockRows.map((row) => fetchStockQuote(row.symbol, row.name)),
+      stockRows.map((row) => fetchStockQuote(row.externalId, row.name)),
     );
     settled.forEach((result, i) => {
       if (result.status !== "fulfilled") return;

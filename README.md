@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Admin email inbox
+
+The admin dashboard inbox stores inbound Resend emails and lets authenticated admins reply from each conversation. It syncs directly through the Resend API when an admin opens the inbox, and can be manually refreshed; a webhook is optional.
+
+1. Configure a Resend receiving domain and set `RESEND_API_KEY` and a verified `EMAIL_FROM` address in the deployment environment.
+2. Apply the new support inbox models from `prisma/schema.prisma` to the intended database using the project's guarded database schema deployment process (`npm run db:push`).
+
+Inbox sync checks the 100 most recent received emails and fetches their contents from Resend, deduplicating by Resend email ID. Replies are sent through the configured Resend sender and include reply headers for email-client threading. The optional `email.received` webhook at `/api/webhooks/resend` can also import messages if configured.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

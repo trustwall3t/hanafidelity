@@ -21,6 +21,10 @@ const globalForPrisma = globalThis as unknown as {
 	prisma: PrismaClientSingleton | undefined;
 };
 
-export const db = globalForPrisma.prisma ?? prismaClientSingleton();
+const cachedPrisma = globalForPrisma.prisma;
+export const db =
+	cachedPrisma && 'supportConversation' in cachedPrisma
+		? cachedPrisma
+		: prismaClientSingleton();
 
 if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = db;

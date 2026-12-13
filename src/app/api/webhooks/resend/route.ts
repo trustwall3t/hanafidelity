@@ -1,24 +1,22 @@
-// src/app/api/webhooks/resend/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { forwardReceivedEmail } from '@/lib/email/send';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { storeReceivedEmail } from '@/lib/email/inbound';
 
 export async function POST(req: NextRequest) {
+	const payload = await req.text();
+	const webhookSecret = process.env.RESEND_WEBHOOK_SECRET;
+	const apiKey = process.env.RESEND_API_KEY;
+	if (!webhookSecret || !apiKey) {
+		return NextResponse.json(
+			{ error: 'Resend webhook is not configured' },
+			{ status: 500 },
+		);
+	}
+
+	const resend = new Resend(apiKey);
+	let event: ReturnType<Resend['webhooks']['verify']>;
 	try {
-		const payload = await req.text(); // important: raw body
-
-		const webhookSecret = process.env.RESEND_WEBHOOK_SECRET;
-		if (!webhookSecret) {
-			return NextResponse.json(
-				{ error: 'RESEND_WEBHOOK_SECRET is not configured' },
-				{ status: 500 },
-			);
-		}
-
-		// Correct method
-		const event = resend.webhooks.verify({
+		event = resend.webhooks.verify({
 			payload,
 			headers: {
 				id: req.headers.get('svix-id') ?? '',
@@ -27,26 +25,26 @@ export async function POST(req: NextRequest) {
 			},
 			webhookSecret,
 		});
+	} catch (error) {
+		console.error('Resend webhook verification failed:', error);
+		return NextResponse.json(
+			{ error: 'Webhook verification failed' },
+			{ status: 400 },
+		);
+	}
 
-		// Handle incoming emails
-		if (event.type === 'email.received') {
-			const clientEmail = process.env.CLIENT_FORWARD_EMAIL;
-			if (!clientEmail) {
-				throw new Error('CLIENT_FORWARD_EMAIL is not configured');
-			}
+	if (event.type !== 'email.received') {
+		return NextResponse.json({ received: true }, { status: 200 });
+	}
 
-			await forwardReceivedEmail({
-				emailId: event.data.email_id,
-				forwardTo: clientEmail,
-			});
-		}
-
+	try {
+		await storeReceivedEmail(event.data.email_id, resend);
 		return NextResponse.json({ received: true }, { status: 200 });
 	} catch (error) {
-		console.error('Resend webhook error:', error);
+		console.error('Resend webhook processing failed:', error);
 		return NextResponse.json(
-			{ error: 'Webhook verification or processing failed' },
-			{ status: 400 },
+			{ error: 'Webhook processing failed' },
+			{ status: 500 },
 		);
 	}
 }

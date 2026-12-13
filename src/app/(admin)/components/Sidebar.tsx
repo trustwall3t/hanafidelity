@@ -21,6 +21,7 @@ import {
 	LayoutDashboard,
 	LineChart,
 	LogOut,
+	Mail,
 	ReceiptText,
 	Settings2,
 	ShieldCheck,
@@ -107,6 +108,14 @@ const peopleItems: NavItem[] = [
 		label: 'Settings',
 		icon: Settings2,
 		href: '/admin/dashboard/settings',
+	},
+];
+
+const supportItems: NavItem[] = [
+	{
+		label: 'Email inbox',
+		icon: Mail,
+		href: '/admin/dashboard/inbox',
 	},
 ];
 
@@ -232,6 +241,13 @@ const SideBar = () => {
 				<NavGroup
 					label='People'
 					items={peopleItems}
+					pathname={pathname}
+					onNavigate={closeMobileSidebar}
+				/>
+				<SidebarSeparator className='mx-3 bg-sidebar-border' />
+				<NavGroup
+					label='Support'
+					items={supportItems}
 					pathname={pathname}
 					onNavigate={closeMobileSidebar}
 				/>

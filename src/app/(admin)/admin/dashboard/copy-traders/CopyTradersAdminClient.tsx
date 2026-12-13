@@ -153,6 +153,7 @@ export function CopyTradersAdminClient({ traders }: { traders: AdminTraderRow[] 
               <SelectContent>
                 <SelectItem value="CRYPTO">Crypto</SelectItem>
                 <SelectItem value="STOCK">Stocks</SelectItem>
+                <SelectItem value="ASIA">Asian shares</SelectItem>
               </SelectContent>
             </Select>
           </div>

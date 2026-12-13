@@ -9,6 +9,7 @@ import {
 	Gift,
 	LayoutDashboard,
 	LineChart,
+	Mail,
 	Radio,
 	ReceiptText,
 	ScanSearch,
@@ -39,5 +40,6 @@ export const PageIcons = {
 	investmentPlans: TrendingUp,
 	copyTraders: UserCog,
 	adminTrade: LineChart,
-	adminLive: Activity
+	adminLive: Activity,
+	email: Mail,
 } as const satisfies Record<string, LucideIcon>;

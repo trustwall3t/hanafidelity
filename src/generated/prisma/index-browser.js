@@ -330,6 +330,30 @@ exports.Prisma.SessionScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.SupportConversationScalarFieldEnum = {
+  id: 'id',
+  providerEmailId: 'providerEmailId',
+  messageId: 'messageId',
+  senderEmail: 'senderEmail',
+  senderName: 'senderName',
+  subject: 'subject',
+  receivedAt: 'receivedAt',
+  isRead: 'isRead',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SupportConversationMessageScalarFieldEnum = {
+  id: 'id',
+  conversationId: 'conversationId',
+  providerId: 'providerId',
+  direction: 'direction',
+  senderEmail: 'senderEmail',
+  senderName: 'senderName',
+  body: 'body',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -364,7 +388,9 @@ exports.Prisma.ModelName = {
   AdminSession: 'AdminSession',
   Transaction: 'Transaction',
   PaymentMethod: 'PaymentMethod',
-  Session: 'Session'
+  Session: 'Session',
+  SupportConversation: 'SupportConversation',
+  SupportConversationMessage: 'SupportConversationMessage'
 };
 
 /**

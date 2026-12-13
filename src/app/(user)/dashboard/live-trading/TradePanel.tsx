@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 interface TradePanelProps {
   balance: number;
   currentPrice: number;
+  currency?: string;
   onPlaceTrade: (params: {
     direction: TradeDirection;
     stake: number;
@@ -22,6 +23,7 @@ interface TradePanelProps {
 export default function TradePanel({
   balance,
   currentPrice,
+  currency,
   onPlaceTrade,
 }: TradePanelProps) {
   const [durationLabel, setDurationLabel] = useState<DurationLabel>("5m");
@@ -122,7 +124,9 @@ export default function TradePanel({
         >
           <p className="text-xs tracking-wide">SELL / DOWN</p>
           <p className="mt-1 text-sm tabular-nums font-semibold">
-            {currentPrice > 0 ? currentPrice.toFixed(2) : "—"}
+            {currentPrice > 0
+              ? `${currency ? `${currency} ` : ""}${currentPrice.toFixed(2)}`
+              : "—"}
           </p>
         </button>
         <button
@@ -133,7 +137,9 @@ export default function TradePanel({
         >
           <p className="text-xs tracking-wide">BUY / UP</p>
           <p className="mt-1 text-sm tabular-nums font-semibold">
-            {currentPrice > 0 ? currentPrice.toFixed(2) : "—"}
+            {currentPrice > 0
+              ? `${currency ? `${currency} ` : ""}${currentPrice.toFixed(2)}`
+              : "—"}
           </p>
         </button>
       </div>

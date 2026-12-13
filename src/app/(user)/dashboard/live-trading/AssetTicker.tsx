@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { FALLBACK_ICON } from "@/lib/trading/asset-logos";
 import type { Asset, AssetCategory } from "@/types/trading";
@@ -12,14 +12,19 @@ interface AssetTickerProps {
   onSelect: (asset: Asset) => void;
 }
 
-function formatPrice(price: number, category: AssetCategory): string {
+function formatPrice(
+  price: number,
+  category: AssetCategory,
+  currency?: string,
+): string {
   if (!price || price <= 0) return "—";
   if (category === "crypto") {
     if (price >= 1000) {
-      return price.toLocaleString(undefined, {
+      const formatted = price.toLocaleString(undefined, {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       });
+      return currency ? `${currency} ${formatted}` : formatted;
     }
     if (price >= 1) return price.toFixed(2);
     if (price >= 0.01) return price.toFixed(4);
@@ -33,14 +38,32 @@ function formatPrice(price: number, category: AssetCategory): string {
 
 function AssetIcon({ src, symbol }: { src: string; symbol: string }) {
   const [iconSrc, setIconSrc] = useState(src);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setIconSrc(src);
+    setFailed(false);
+  }, [src]);
+
+  if (failed) {
+    return (
+      <span className="flex h-9 w-9 items-center justify-center rounded-md bg-muted text-[10px] font-semibold text-muted-foreground">
+        {symbol.slice(0, 4)}
+      </span>
+    );
+  }
+
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={iconSrc}
-      alt={symbol}
+      alt=""
+      loading="lazy"
+      decoding="async"
       className="h-9 w-9 rounded-md bg-muted object-contain"
       onError={() => {
         if (iconSrc !== FALLBACK_ICON) setIconSrc(FALLBACK_ICON);
+        else setFailed(true);
       }}
     />
   );
@@ -100,7 +123,7 @@ export default function AssetTicker({
                 {asset.symbol}
               </p>
               <p className="text-[11px] tabular-nums text-muted-foreground">
-                {formatPrice(asset.price, asset.category)}
+                {formatPrice(asset.price, asset.category, asset.currency)}
               </p>
               <p
                 className={cn(

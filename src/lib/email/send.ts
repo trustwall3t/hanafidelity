@@ -1,4 +1,5 @@
 import { getFromAddress, getReplyToAddress } from '@/lib/email/config';
+import { textToEmailHtml } from '@/lib/email/escape';
 import { renderHanaEmailLayout } from '@/lib/email/layout';
 import { type EmailData, resolveEmailTemplate } from '@/lib/email/templates';
 import { Resend } from 'resend';
@@ -11,13 +12,22 @@ function getResend(): Resend {
 	return new Resend(apiKey);
 }
 
-async function deliverEmail(to: string, subject: string, html: string) {
+async function deliverEmail(
+	to: string,
+	subject: string,
+	html: string,
+	options?: {
+		replyTo?: string;
+		headers?: Record<string, string>;
+	},
+) {
 	const resend = getResend();
-	const replyTo = getReplyToAddress();
+	const replyTo = options?.replyTo ?? getReplyToAddress();
 
 	const { data, error } = await resend.emails.send({
 		from: getFromAddress(),
 		...(replyTo ? { replyTo } : {}),
+		...(options?.headers ? { headers: options.headers } : {}),
 		to,
 		subject,
 		html,
@@ -28,6 +38,34 @@ async function deliverEmail(to: string, subject: string, html: string) {
 	}
 
 	return data;
+}
+
+export async function sendSupportReply(params: {
+	to: string;
+	subject: string;
+	body: string;
+	inReplyTo?: string | null;
+}) {
+	const subject = /^re:/i.test(params.subject)
+		? params.subject
+		: `Re: ${params.subject}`;
+	const html = renderHanaEmailLayout({
+		headline: subject,
+		preheader: subject,
+		bodyHtml: `<p style="margin:0;">${textToEmailHtml(params.body)}</p>`,
+	});
+
+	return deliverEmail(params.to, subject, html, {
+		replyTo: params.to,
+		...(params.inReplyTo
+			? {
+					headers: {
+						"In-Reply-To": params.inReplyTo,
+						References: params.inReplyTo,
+					},
+				}
+			: {}),
+	});
 }
 
 export async function sendRawEmail(
