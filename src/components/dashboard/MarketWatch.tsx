@@ -17,6 +17,10 @@ import {
 } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import type { MarketAsset } from '@/lib/market';
+import {
+	CHINA_MARKET_BOARDS,
+	type AsiaBoardFilter,
+} from '@/lib/market/china-board';
 import { MarketSparkline } from '@/components/dashboard/MarketSparkline';
 
 type MarketType = 'crypto' | 'stocks' | 'asia';
@@ -26,7 +30,7 @@ const MARKET_PAGE_SIZE = 20;
 const MAX_MARKET_ASSETS: Record<MarketType, number> = {
 	crypto: 20,
 	stocks: 20,
-	asia: 40,
+	asia: 100,
 };
 
 function formatPrice(price: number, currency = 'USD') {
@@ -277,6 +281,8 @@ export function MarketWatch({
 	const [crypto, setCrypto] = useState<MarketAsset[]>([]);
 	const [stocks, setStocks] = useState<MarketAsset[]>([]);
 	const [asia, setAsia] = useState<MarketAsset[]>([]);
+	const [asiaBoard, setAsiaBoard] = useState<AsiaBoardFilter>('all');
+	const [asiaTotal, setAsiaTotal] = useState(0);
 	const [loading, setLoading] = useState(true);
 	const [refreshing, setRefreshing] = useState(false);
 	const [error, setError] = useState<string | null>(null);
@@ -290,13 +296,15 @@ export function MarketWatch({
 			silent = false,
 			limit = MARKET_PAGE_SIZE,
 			offset = 0,
+			board: AsiaBoardFilter = 'all',
 		): Promise<boolean> => {
 			if (!silent) setLoading(true);
 			else setRefreshing(true);
 			setError(null);
 			try {
+				const boardParam = type === 'asia' ? `&board=${board}` : '';
 				const res = await fetch(
-					`/api/market/quotes?type=${type}&limit=${limit}&offset=${offset}`,
+					`/api/market/quotes?type=${type}&limit=${limit}&offset=${offset}${boardParam}`,
 					{ cache: 'no-store' },
 				);
 				if (!res.ok) {
@@ -305,6 +313,7 @@ export function MarketWatch({
 				const data = (await res.json()) as {
 					assets: MarketAsset[];
 					updatedAt: string;
+					totalCount: number;
 				};
 				const update = (previous: MarketAsset[]) => {
 					if (offset > 0) {
@@ -321,7 +330,10 @@ export function MarketWatch({
 				};
 				if (type === 'crypto') setCrypto(update);
 				else if (type === 'stocks') setStocks(update);
-				else setAsia(update);
+				else {
+					setAsia(update);
+					setAsiaTotal(data.totalCount);
+				}
 				setUpdatedAt(data.updatedAt);
 				return true;
 			} catch (err) {
@@ -339,23 +351,28 @@ export function MarketWatch({
 
 	useEffect(() => {
 		const limit = expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE;
-		void load(tab, false, limit);
+		void load(tab, false, limit, 0, asiaBoard);
 		const id = setInterval(() => {
 			void load(
 				tab,
 				true,
 				expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE,
+				0,
+				asiaBoard,
 			);
 		}, REFRESH_MS);
 		return () => clearInterval(id);
-	}, [tab, load, expanded, previewLimit]);
+	}, [tab, load, expanded, previewLimit, asiaBoard]);
 
 	const limit = expanded ? loadedLimit : previewLimit ?? MARKET_PAGE_SIZE;
 	const cryptoShown = limit ? crypto.slice(0, limit) : crypto;
 	const stocksShown = limit ? stocks.slice(0, limit) : stocks;
 	const asiaShown = limit ? asia.slice(0, limit) : asia;
+	const totalAssets =
+		tab === 'asia' ? asiaTotal : MAX_MARKET_ASSETS[tab];
 	const canExpand = Boolean(
-		previewLimit && (!expanded || loadedLimit < MAX_MARKET_ASSETS[tab]),
+		previewLimit &&
+			(expanded ? loadedLimit : previewLimit) < totalAssets,
 	);
 
 	return (
@@ -382,6 +399,8 @@ export function MarketWatch({
 							tab,
 							true,
 							expanded ? MARKET_PAGE_SIZE : previewLimit ?? MARKET_PAGE_SIZE,
+							0,
+							asiaBoard,
 						)
 					}
 					disabled={loading || refreshing}
@@ -422,6 +441,55 @@ export function MarketWatch({
 					</div>
 				</TabsContent>
 				<TabsContent value='asia' className='mt-3'>
+					<div className='mb-3 space-y-2'>
+						<p className='text-xs text-muted-foreground'>
+							{asiaBoard === 'all'
+								? 'All configured Asian listings, including the Chinese mainland boards below.'
+								: CHINA_MARKET_BOARDS.find((board) => board.id === asiaBoard)
+										?.description}
+						</p>
+						<div className='flex flex-wrap gap-2' aria-label='Filter Asian shares by board'>
+							<button
+								type='button'
+								aria-pressed={asiaBoard === 'all'}
+								onClick={() => {
+									setAsiaBoard('all');
+									setAsia([]);
+									setExpanded(false);
+									setLoadedLimit(MARKET_PAGE_SIZE);
+								}}
+								className={cn(
+									'rounded-full border px-3 py-1.5 text-xs font-medium',
+									asiaBoard === 'all'
+										? 'border-primary bg-primary text-primary-foreground'
+										: 'border-border bg-card text-muted-foreground hover:text-foreground',
+								)}
+							>
+								All Asia
+							</button>
+							{CHINA_MARKET_BOARDS.map((board) => (
+								<button
+									key={board.id}
+									type='button'
+									aria-pressed={asiaBoard === board.id}
+									onClick={() => {
+										setAsiaBoard(board.id);
+										setAsia([]);
+										setExpanded(false);
+										setLoadedLimit(MARKET_PAGE_SIZE);
+									}}
+									className={cn(
+										'rounded-full border px-3 py-1.5 text-xs font-medium',
+										asiaBoard === board.id
+											? 'border-primary bg-primary text-primary-foreground'
+											: 'border-border bg-card text-muted-foreground hover:text-foreground',
+									)}
+								>
+									{board.label}
+								</button>
+							))}
+						</div>
+					</div>
 					<div className='overflow-hidden rounded-2xl border border-border bg-card shadow-sm'>
 						<MarketList
 							assets={asiaShown}
@@ -459,13 +527,15 @@ export function MarketWatch({
 								return;
 							}
 							const offset = loadedLimit;
-							void load(tab, false, MARKET_PAGE_SIZE, offset).then(
+							void load(tab, false, MARKET_PAGE_SIZE, offset, asiaBoard).then(
 								(success) => {
 									if (success) {
 										setLoadedLimit((current) =>
 											Math.min(
 												current + MARKET_PAGE_SIZE,
-												MAX_MARKET_ASSETS[tab],
+												tab === 'asia'
+													? asiaTotal
+													: MAX_MARKET_ASSETS[tab],
 											),
 										);
 									}

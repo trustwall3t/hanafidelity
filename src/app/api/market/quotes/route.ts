@@ -3,6 +3,11 @@ import { COPY_TRADING } from "@/config/copy-trading";
 import { db } from "@/lib/db";
 import type { MarketAsset } from "@/lib/market";
 import {
+  isChinaMarketBoard,
+  isInAsiaBoard,
+  type AsiaBoardFilter,
+} from "@/lib/market/china-board";
+import {
   fetchCryptosMarkets,
   fetchStockQuote,
   fetchStocksBySymbols,
@@ -35,7 +40,21 @@ export async function GET(request: Request) {
       : requestedType === "asia" || requestedType === "A-shares"
         ? "asia"
         : "crypto";
-  const maxAssets = type === "asia" ? 40 : 20;
+  const requestedBoard = searchParams.get("board") ?? "all";
+  if (
+    type === "asia" &&
+    requestedBoard !== "all" &&
+    !isChinaMarketBoard(requestedBoard)
+  ) {
+    return NextResponse.json({ error: "Unknown Asian market board." }, { status: 400 });
+  }
+  const asiaBoard = requestedBoard as AsiaBoardFilter;
+  const listedAsiaShares =
+    type === "asia"
+      ? ASIAN_SHARES.filter((asset) => isInAsiaBoard(asset.symbol, asiaBoard))
+      : ASIAN_SHARES;
+  const maxAssets =
+    type === "asia" ? listedAsiaShares.length : type === "stocks" ? 20 : 20;
   const requestedLimitParam = searchParams.get("limit");
   const requestedLimit =
     requestedLimitParam == null ? 100 : Number(requestedLimitParam);
@@ -97,6 +116,12 @@ export async function GET(request: Request) {
         type,
         updatedAt: new Date().toISOString(),
         assets,
+        totalCount:
+          type === "asia"
+            ? listedAsiaShares.length
+            : type === "stocks"
+              ? STOCKS.length
+              : assets.length,
       },
       {
         headers: {

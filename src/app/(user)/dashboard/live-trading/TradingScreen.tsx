@@ -18,6 +18,11 @@ import {
 } from "@/types/trading";
 import { mergeOpenTrades } from "@/lib/trading/merge-open-trades";
 import {
+  CHINA_MARKET_BOARDS,
+  isInAsiaBoard,
+  type AsiaBoardFilter,
+} from "@/lib/market/china-board";
+import {
   cryptoProfiles,
   instrumentProfiles,
 } from "@/lib/trading/instrument-profiles";
@@ -219,6 +224,7 @@ export default function TradingScreen({
   const [category, setCategory] = useState<AssetCategory>(
     () => initialTradingState(assets).category,
   );
+  const [asiaBoard, setAsiaBoard] = useState<AsiaBoardFilter>("all");
   const [selectedSymbol, setSelectedSymbol] = useState<string>(
     () => initialTradingState(assets).symbol,
   );
@@ -236,8 +242,13 @@ export default function TradingScreen({
   const [priceError, setPriceError] = useState<string | null>(null);
 
   const visibleAssets = useMemo(
-    () => liveAssets.filter((a) => a.category === category),
-    [liveAssets, category],
+    () =>
+      liveAssets.filter(
+        (asset) =>
+          asset.category === category &&
+          (category !== "asia" || isInAsiaBoard(asset.symbol, asiaBoard)),
+      ),
+    [liveAssets, category, asiaBoard],
   );
 
   const selectedAsset = useMemo(() => {
@@ -247,22 +258,23 @@ export default function TradingScreen({
   }, [liveAssets, selectedSymbol, visibleAssets]);
 
   useEffect(() => {
-    const visible = liveAssets.filter((a) => a.category === category);
-    const stillVisible = visible.some((a) => a.symbol === selectedSymbol);
-    if (!stillVisible && visible[0]) {
-      setSelectedSymbol(visible[0].symbol);
+    if (
+      visibleAssets.length > 0 &&
+      !visibleAssets.some((asset) => asset.symbol === selectedSymbol)
+    ) {
+      setSelectedSymbol(visibleAssets[0].symbol);
     }
-  }, [category, liveAssets, selectedSymbol]);
+  }, [visibleAssets, selectedSymbol]);
 
   useEffect(() => {
     const current = liveAssets.find((a) => a.symbol === selectedSymbol);
     if (current && current.price > 0) return;
-    const pool = liveAssets.filter((a) => a.category === category);
-    const better = firstPricedAsset(pool) ?? firstPricedAsset(liveAssets);
+    const better =
+      firstPricedAsset(visibleAssets) ?? firstPricedAsset(liveAssets);
     if (better?.symbol && better.symbol !== selectedSymbol) {
       setSelectedSymbol(better.symbol);
     }
-  }, [liveAssets, category, selectedSymbol]);
+  }, [liveAssets, visibleAssets, selectedSymbol]);
 
   useEffect(() => {
     for (const trade of initialHistory) {
@@ -529,7 +541,10 @@ export default function TradingScreen({
             <button
               key={cat}
               type="button"
-              onClick={() => setCategory(cat)}
+              onClick={() => {
+                setCategory(cat);
+                setAsiaBoard("all");
+              }}
               className={cn(
                 "rounded-md px-4 py-2 text-sm font-medium capitalize transition",
                 category === cat
@@ -546,6 +561,48 @@ export default function TradingScreen({
           {lastPriceUpdate.toLocaleTimeString()}
         </p>
       </div>
+
+      {category === "asia" ? (
+        <div className="space-y-2">
+          <p className="text-xs text-muted-foreground">
+            Filter Asian shares by market board.
+          </p>
+          <div
+            className="flex flex-wrap gap-2"
+            aria-label="Filter Asian shares by board"
+          >
+            <button
+              type="button"
+              aria-pressed={asiaBoard === "all"}
+              onClick={() => setAsiaBoard("all")}
+              className={cn(
+                "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                asiaBoard === "all"
+                  ? "border-brand bg-brand text-brand-foreground"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground",
+              )}
+            >
+              All Asia
+            </button>
+            {CHINA_MARKET_BOARDS.map((board) => (
+              <button
+                key={board.id}
+                type="button"
+                aria-pressed={asiaBoard === board.id}
+                onClick={() => setAsiaBoard(board.id)}
+                className={cn(
+                  "rounded-full border px-3 py-1.5 text-xs font-medium transition",
+                  asiaBoard === board.id
+                    ? "border-brand bg-brand text-brand-foreground"
+                    : "border-border bg-card text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {board.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
 
       <AssetTicker
         assets={visibleAssets}

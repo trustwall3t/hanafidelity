@@ -6,8 +6,8 @@ function limitAssetsPerMarket<T extends { market: string }>(
   const counts = new Map<string, number>();
   return assets.filter((asset) => {
     const count = counts.get(asset.market) ?? 0;
-    const limit = limits[asset.market] ?? 0;
-    if (count >= limit) return false;
+    const limit = limits[asset.market];
+    if (limit != null && count >= limit) return false;
     counts.set(asset.market, count + 1);
     return true;
   });
@@ -214,6 +214,9 @@ export const COPY_TRADING = {
     { symbol: "600900.SS", name: "China Yangtze Power", market: "ASIA", externalId: "600900.SS" },
     { symbol: "601888.SS", name: "China Tourism Group Duty Free", market: "ASIA", externalId: "601888.SS" },
     { symbol: "600276.SS", name: "Jiangsu Hengrui Pharmaceuticals", market: "ASIA", externalId: "600276.SS" },
+    { symbol: "688981.SS", name: "Semiconductor Manufacturing International Corporation", market: "ASIA", externalId: "688981.SS" },
+    { symbol: "688012.SS", name: "Advanced Micro-Fabrication Equipment", market: "ASIA", externalId: "688012.SS" },
+    { symbol: "688036.SS", name: "Transsion Holdings", market: "ASIA", externalId: "688036.SS" },
     { symbol: "002594.SZ", name: "BYD", market: "ASIA", externalId: "002594.SZ" },
     { symbol: "300750.SZ", name: "Contemporary Amperex Technology", market: "ASIA", externalId: "300750.SZ" },
     { symbol: "000333.SZ", name: "Midea Group", market: "ASIA", externalId: "000333.SZ" },
@@ -241,7 +244,7 @@ export const COPY_TRADING = {
     { symbol: "601012.SS", name: "LONGi Green Energy", market: "ASIA", externalId: "601012.SS" },
     { symbol: "601166.SS", name: "Industrial Bank", market: "ASIA", externalId: "601166.SS" },
     { symbol: "COL.AX", name: "Coles Group", market: "ASIA", externalId: "COL.AX" },
-  ] as const, { CRYPTO: 20, STOCK: 20, ASIA: 40 }),
+  ] as const, { CRYPTO: 20, STOCK: 20 }),
   traders: [
     {
       name: "Trader_Sci",
