@@ -1,11 +1,12 @@
 /** Port of zenithgrowth/config/copy_trading.php */
 function limitAssetsPerMarket<T extends { market: string }>(
   assets: readonly T[],
-  limit: number,
+  limits: Readonly<Record<string, number>>,
 ): T[] {
   const counts = new Map<string, number>();
   return assets.filter((asset) => {
     const count = counts.get(asset.market) ?? 0;
+    const limit = limits[asset.market] ?? 0;
     if (count >= limit) return false;
     counts.set(asset.market, count + 1);
     return true;
@@ -240,7 +241,7 @@ export const COPY_TRADING = {
     { symbol: "601012.SS", name: "LONGi Green Energy", market: "ASIA", externalId: "601012.SS" },
     { symbol: "601166.SS", name: "Industrial Bank", market: "ASIA", externalId: "601166.SS" },
     { symbol: "COL.AX", name: "Coles Group", market: "ASIA", externalId: "COL.AX" },
-  ] as const, 20),
+  ] as const, { CRYPTO: 20, STOCK: 20, ASIA: 40 }),
   traders: [
     {
       name: "Trader_Sci",

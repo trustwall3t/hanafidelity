@@ -29,22 +29,23 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const requestedType = searchParams.get("type");
   const requestedSymbol = searchParams.get("symbol")?.trim().toUpperCase();
-  const requestedLimitParam = searchParams.get("limit");
-  const requestedLimit =
-    requestedLimitParam == null ? 100 : Number(requestedLimitParam);
-  const limit = Number.isFinite(requestedLimit)
-    ? Math.min(20, Math.max(1, Math.floor(requestedLimit)))
-    : 20;
-  const requestedOffset = Number(searchParams.get("offset"));
-  const offset = Number.isFinite(requestedOffset)
-    ? Math.min(19, Math.max(0, Math.floor(requestedOffset)))
-    : 0;
   const type =
     requestedType === "stocks"
       ? "stocks"
       : requestedType === "asia" || requestedType === "A-shares"
         ? "asia"
         : "crypto";
+  const maxAssets = type === "asia" ? 40 : 20;
+  const requestedLimitParam = searchParams.get("limit");
+  const requestedLimit =
+    requestedLimitParam == null ? 100 : Number(requestedLimitParam);
+  const limit = Number.isFinite(requestedLimit)
+    ? Math.min(maxAssets, Math.max(1, Math.floor(requestedLimit)))
+    : maxAssets;
+  const requestedOffset = Number(searchParams.get("offset"));
+  const offset = Number.isFinite(requestedOffset)
+    ? Math.min(maxAssets - 1, Math.max(0, Math.floor(requestedOffset)))
+    : 0;
 
   try {
     if (requestedSymbol) {

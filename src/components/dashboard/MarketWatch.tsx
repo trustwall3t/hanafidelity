@@ -23,7 +23,11 @@ type MarketType = 'crypto' | 'stocks' | 'asia';
 
 const REFRESH_MS = 30_000;
 const MARKET_PAGE_SIZE = 20;
-const MAX_MARKET_ASSETS = 20;
+const MAX_MARKET_ASSETS: Record<MarketType, number> = {
+	crypto: 20,
+	stocks: 20,
+	asia: 40,
+};
 
 function formatPrice(price: number, currency = 'USD') {
 	if (price >= 1000) {
@@ -351,7 +355,7 @@ export function MarketWatch({
 	const stocksShown = limit ? stocks.slice(0, limit) : stocks;
 	const asiaShown = limit ? asia.slice(0, limit) : asia;
 	const canExpand = Boolean(
-		previewLimit && (!expanded || loadedLimit < MAX_MARKET_ASSETS),
+		previewLimit && (!expanded || loadedLimit < MAX_MARKET_ASSETS[tab]),
 	);
 
 	return (
@@ -461,7 +465,7 @@ export function MarketWatch({
 										setLoadedLimit((current) =>
 											Math.min(
 												current + MARKET_PAGE_SIZE,
-												MAX_MARKET_ASSETS,
+												MAX_MARKET_ASSETS[tab],
 											),
 										);
 									}

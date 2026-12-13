@@ -17,6 +17,10 @@ import {
   type TradeDirection,
 } from "@/types/trading";
 import { mergeOpenTrades } from "@/lib/trading/merge-open-trades";
+import {
+  cryptoProfiles,
+  instrumentProfiles,
+} from "@/lib/trading/instrument-profiles";
 import { cn } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import type { MarketAsset } from "@/lib/market";
@@ -85,52 +89,9 @@ function formatMarketNumber(value: number | undefined) {
   }).format(value);
 }
 
-const instrumentProfiles: Record<string, string> = {
-  BTC: "Bitcoin is a decentralized digital currency that uses a public blockchain and a proof-of-work network.",
-  ETH: "Ether is the native asset of Ethereum, a programmable blockchain used for smart contracts and decentralized applications.",
-  SOL: "Solana is the native asset of a blockchain designed for high-throughput transactions and decentralized applications.",
-  BNB: "BNB is the utility token associated with the BNB Chain ecosystem and is used across its network services.",
-  XRP: "XRP is a digital asset used on the XRP Ledger, a public network designed to support fast value transfers.",
-  ADA: "Cardano is a proof-of-stake blockchain platform, and ADA is its native digital asset.",
-  DOGE: "Dogecoin is a peer-to-peer cryptocurrency that began as a community-focused digital currency.",
-  AVAX: "Avalanche is a blockchain platform for decentralized applications, and AVAX is its native digital asset.",
-  AAPL: "Apple designs and sells consumer devices, software, and digital services, including the iPhone and Mac.",
-  MSFT: "Microsoft develops software, cloud services, devices, and business productivity products.",
-  NVDA: "NVIDIA designs graphics processors and computing platforms used in gaming, data centers, and artificial intelligence.",
-  GOOGL: "Alphabet is the parent company of Google, whose businesses include internet search, advertising, cloud, and digital platforms.",
-  AMZN: "Amazon operates online retail and marketplace services, alongside its AWS cloud-computing business.",
-  META: "Meta Platforms operates social and communication services including Facebook, Instagram, and WhatsApp.",
-  TSLA: "Tesla designs and sells electric vehicles, battery storage products, and related energy systems.",
-  JPM: "JPMorgan Chase is a financial services company providing consumer and commercial banking, markets, and investment services.",
-  V: "Visa operates a global electronic payments network connecting consumers, merchants, financial institutions, and governments.",
-  UNH: "UnitedHealth Group operates health-benefit services and Optum health-care and technology businesses.",
-  AVGO: "Broadcom develops semiconductor products and infrastructure software for enterprise and technology markets.",
-  ORCL: "Oracle provides database software, cloud infrastructure, and enterprise applications.",
-  "0700.HK": "Tencent is a Chinese technology company with businesses in social platforms, digital content, games, and financial technology.",
-  "0005.HK": "HSBC Holdings is an international banking and financial services group headquartered in the United Kingdom.",
-  "9988.HK": "Alibaba Group operates e-commerce platforms and cloud-computing and digital services, with a major presence in China.",
-  "7203.T": "Toyota Motor is a Japanese automaker that manufactures and sells vehicles and mobility-related products worldwide.",
-  "8306.T": "Mitsubishi UFJ Financial Group is a Japanese financial group with banking, trust, and securities businesses.",
-  "HDFCBANK.NS": "HDFC Bank is an Indian private-sector bank serving retail, business, and corporate customers.",
-  "1155.KL": "Malayan Banking, or Maybank, is a Malaysian banking group serving retail and business customers across Southeast Asia.",
-  "005930.KS": "Samsung Electronics is a South Korean technology company producing consumer electronics, displays, and semiconductor products.",
-  "D05.SI": "DBS Group is a Singapore-based financial services group with consumer, corporate, and institutional banking businesses.",
-  "0941.HK": "China Mobile is a telecommunications operator providing mobile and related communication services in China.",
-  "3690.HK": "Meituan operates Chinese technology platforms focused on local services, food delivery, and related commerce.",
-  "1299.HK": "AIA Group is a pan-Asian life and health insurance group serving individual and corporate customers.",
-  "2318.HK": "Ping An Insurance is a Chinese financial services group with insurance, banking, and technology-enabled services.",
-  "0939.HK": "China Construction Bank is a major Chinese commercial bank serving personal, corporate, and public-sector customers.",
-  "1398.HK": "Industrial and Commercial Bank of China is a Chinese commercial bank with retail and corporate financial services.",
-  "0883.HK": "CNOOC is a Chinese energy company focused primarily on offshore oil and natural-gas exploration and production.",
-  "0388.HK": "Hong Kong Exchanges and Clearing operates Hong Kong's securities and derivatives markets and related clearing services.",
-  "0016.HK": "Sun Hung Kai Properties is a Hong Kong property developer and investor with commercial and residential real estate holdings.",
-  "0001.HK": "CK Hutchison Holdings is a Hong Kong-based international group with businesses spanning ports, retail, infrastructure, and telecommunications.",
-  "1810.HK": "Xiaomi is a Chinese consumer technology company known for smartphones, connected devices, and related services.",
-};
-
 function instrumentDescription(asset: Asset): string {
   if (asset.category === "crypto") {
-    const profile = instrumentProfiles[asset.symbol];
+    const profile = cryptoProfiles[asset.symbol];
     return [
       profile ??
         `${asset.name} is a digital asset traded on cryptocurrency markets.`,
@@ -140,16 +101,10 @@ function instrumentDescription(asset: Asset): string {
     ].join(" ");
   }
 
-  const profile =
+  return (
     instrumentProfiles[asset.symbol] ??
-    `${asset.name} is a publicly listed company whose shares trade under the symbol ${asset.symbol}.`;
-  const exchange = asset.exchange
-    ? ` It is listed on ${asset.exchange}${asset.currency ? ` and quoted in ${asset.currency}` : ""}.`
-    : asset.currency
-      ? ` Its share price is quoted in ${asset.currency}.`
-      : "";
-
-  return `${profile}${exchange} Its share price can also respond to company updates, sector developments, and broader market conditions. This simulated position follows the quoted price only and does not provide share ownership, voting rights, or dividends.`;
+    `${asset.name} is a listed company. A company overview is not currently available for this instrument.`
+  );
 }
 
 function InstrumentDetails({ asset }: { asset: Asset }) {
@@ -222,6 +177,9 @@ function InstrumentDetails({ asset }: { asset: Asset }) {
           </p>
         </div>
       </div>
+      <h4 className="text-sm font-semibold text-foreground">
+        {asset.category === "crypto" ? "About this asset" : `About ${asset.name}`}
+      </h4>
       <p className="max-w-5xl text-sm leading-relaxed text-muted-foreground">
         {instrumentDescription(asset)}
       </p>
